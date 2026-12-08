@@ -268,7 +268,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .gear-icons{flex:1;display:flex;gap:4px;justify-content:center;font-size:20px;color:rgba(255,255,255,.15);}
 .gear-icons .on{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.7);}
 .gear-num{font-size:13px;font-weight:900;color:#ffd166;}
-.hero-spr .hero-img{width:78%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px;}
+.hero-spr{overflow:hidden;}
+.hero-spr .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
+.hero-spr .hero-img~.nm{position:relative;z-index:1;margin-top:auto;width:100%;text-align:center;color:#fff;font-weight:700;padding:10px 0 3px;background:linear-gradient(transparent,rgba(0,0,10,.85));}
 .streak-box{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(255,209,102,.06));border:2px solid rgba(255,107,53,.35);border-radius:14px;padding:12px 14px;}
 .streak-box:not(.lit) .streak-flame{filter:grayscale(1) opacity(.45);}
 .streak-box.lit{border-color:#ff8c42;box-shadow:0 0 16px rgba(255,140,66,.35);}
@@ -2000,6 +2002,8 @@ function initBattle(){
     foe:{name:enc.name, hp:fhp, mhp:fhp, atk:Math.round((9+lv*2)*enc.mul), spd:24, atb:20, alive:true},
   };
   B.heroes[0].atb=40;
+  // 3人の姿（第8章の扉絵から切り出し、左の敵を向くよう左右反転済み）
+  ['nao','rai','shin'].forEach((k,i)=>{ if(B.heroes[i]) B.heroes[i].img=`images/quest3/hero_${k}.webp`; });
   // 章に合わせて敵の見た目（画像 or 絵文字）と戦闘背景を切り替え
   const foeSprEl=document.getElementById('foeSpr'), foeEmojiEl=document.getElementById('foeEmoji');
   if(enc.img){
@@ -2041,7 +2045,7 @@ function battleTick(dt){
 function renderBattleAll(){
   const wrap=document.getElementById('heroSprs');
   wrap.innerHTML='';
-  const pos=[{r:'21%',t:'14%'},{r:'4%',t:'34%'},{r:'21%',t:'54%'},{r:'4%',t:'74%'}];
+  const pos=[{r:'21%',t:'5%'},{r:'4%',t:'23%'},{r:'21%',t:'41%'},{r:'4%',t:'59%'}];
   B.heroes.forEach((h,i)=>{
     const el=document.createElement('div');
     el.className='hero-spr'+(h?'':' empty');
