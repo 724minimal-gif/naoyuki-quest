@@ -2002,8 +2002,8 @@ function initBattle(){
     foe:{name:enc.name, hp:fhp, mhp:fhp, atk:Math.round((9+lv*2)*enc.mul), spd:24, atb:20, alive:true},
   };
   B.heroes[0].atb=40;
-  // 3人の姿（第8章の扉絵から切り出し、左の敵を向くよう左右反転済み）
-  ['nao','rai','shin'].forEach((k,i)=>{ if(B.heroes[i]) B.heroes[i].img=`images/quest3/hero_${k}.webp`; });
+  // 3人の姿（オーナー作成の全身イラスト。左の敵を向く向きにそろえてある。?v=2 は古い画像のキャッシュ対策）
+  ['nao','rai','shin'].forEach((k,i)=>{ if(B.heroes[i]) B.heroes[i].img=`images/quest3/hero_${k}.webp?v=2`; });
   // 章に合わせて敵の見た目（画像 or 絵文字）と戦闘背景を切り替え
   const foeSprEl=document.getElementById('foeSpr'), foeEmojiEl=document.getElementById('foeEmoji');
   if(enc.img){
