@@ -267,6 +267,27 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .gear-icons .on{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.7);}
 .gear-num{font-size:13px;font-weight:900;color:#ffd166;}
 .hero-spr .hero-img{width:78%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px;}
+.streak-box{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(255,209,102,.06));border:2px solid rgba(255,107,53,.35);border-radius:14px;padding:12px 14px;}
+.streak-box:not(.lit) .streak-flame{filter:grayscale(1) opacity(.45);}
+.streak-box.lit{border-color:#ff8c42;box-shadow:0 0 16px rgba(255,140,66,.35);}
+.streak-box.lit .streak-flame{animation:flameBeat 1.4s ease-in-out infinite;}
+@keyframes flameBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.streak-flame{line-height:1;width:60px;text-align:center;}
+.streak-main{flex:1;}
+.streak-num{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:30px;color:#ff8c42;line-height:1;}
+.streak-num span{font-family:'M PLUS Rounded 1c',sans-serif;font-size:13px;color:var(--text);margin-left:4px;font-weight:900;}
+.streak-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.streak-notice{font-size:12px;color:#7dd3fc;margin-top:4px;font-weight:700;}
+.streak-freeze{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:1.1;}
+.streak-freeze b{font-size:14px;color:#7dd3fc;}
+.streak-freeze small{font-size:9px;color:var(--muted);}
+.dq-box{background:linear-gradient(135deg,rgba(255,209,102,.15),rgba(204,68,255,.08));border:2px dashed #ffd166;border-radius:14px;padding:10px 14px;}
+.dq-box.done{border-style:solid;opacity:.75;}
+.dq-label{font-size:11px;color:#ffd166;font-weight:900;letter-spacing:1px;}
+.dq-task{font-size:15px;font-weight:900;color:var(--text);margin-top:4px;}
+.dq-task span{font-size:12px;color:#ffd166;margin-left:6px;}
+.dq-clear{font-size:12px;color:#4ade80;font-weight:900;margin-top:4px;}
+.task-btn.dq{border-color:#ffd166 !important;box-shadow:0 0 12px rgba(255,209,102,.35);}
 </style>
 </head>
 <body>
@@ -696,6 +717,7 @@ if(!state.gameTimeLog)    state.gameTimeLog    = [];
 })();
 
 // 新しいタスクを自動追加（古いlocalStorageでもポイントは残す）
+setTimeout(()=>{ if(typeof settleStreak==='function'){ settleStreak(); render(); } },0);
 const existingTaskIds = state.tasks.map(t => t.id);
 const newTasksToAdd = TASKS_DEFAULT.filter(t => !existingTaskIds.includes(t.id));
 if(newTasksToAdd.length > 0) {
@@ -723,10 +745,68 @@ function calcStreak(){
     x.setDate(jst.getDate()-i);
     const key=x.toISOString().split('T')[0];
     const done=state.history[key]||[];
-    if(done.length===0&&key!==tk) break;
-    if(done.length>0) count++;
+    if(done.length>0){ count++; continue; }
+    if(key===tk) continue;                                   // 今日はまだこれから
+    if((state.freezeDays||[]).includes(key)) continue;      // お守りで守った日
+    break;
   }
   return count;
+}
+
+/* =====================================================
+   連続記録の炎とお守り（デュオリンゴ風）
+   - 1日でもタスクをやれば記録がつながる
+   - 7日連続ごとにお守りを1つもらえる（最大2つ）
+   - やらなかった日があっても、お守りが自動で身代わりになる
+   ===================================================== */
+const FREEZE_MAX=2, FREEZE_EVERY=7;
+function jstKey(offsetDays){
+  const x=new Date(Date.now()+9*60*60*1000); x.setDate(x.getDate()-offsetDays);
+  return x.toISOString().split('T')[0];
+}
+function settleStreak(){
+  if(state.freezes===undefined) state.freezes=0;
+  if(!state.freezeDays) state.freezeDays=[];
+  // 昨日からさかのぼって「やらなかった日」を数える
+  const missing=[];
+  for(let i=1;i<=60;i++){
+    const k=jstKey(i);
+    if((state.history[k]||[]).length>0 || state.freezeDays.includes(k)){
+      // それより前に記録があった＝連続が続いていた
+      if(missing.length>0 && missing.length<=state.freezes){
+        state.freezes-=missing.length;
+        state.freezeDays.push(...missing);
+        state.streakNotice={date:today(), text:`🧿 お守りが ${missing.length}日分 連続記録を守ってくれた！`};
+        save(state);
+      }
+      return;
+    }
+    missing.push(k);
+  }
+}
+function awardFreeze(){
+  const st=calcStreak();
+  if(!state.freezeAwards) state.freezeAwards=[];
+  if(st>0 && st%FREEZE_EVERY===0 && !state.freezeAwards.includes(today())){
+    state.freezeAwards.push(today());
+    if((state.freezes||0)<FREEZE_MAX){
+      state.freezes=(state.freezes||0)+1;
+      state.streakNotice={date:today(), text:`🧿 ${st}日連続のごほうびに「お守り」をゲット！`};
+    }
+  }
+}
+
+/* =====================================================
+   デイリークエスト：毎日1つ、ポイント2倍のタスクが選ばれる
+   - 起きるタスクは対象外（起きられなかった時点で達成できなくなるため）
+   - 日付から決まるので、何度開いても同じ日は同じタスク
+   ===================================================== */
+function dailyQuestTask(){
+  const cands=getTasks().filter(t=>t.id!=='wake_up' && !/起き/.test(t.label));
+  if(!cands.length) return null;
+  const k=today(); let h=0;
+  for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
+  return cands[h%cands.length];
 }
 
 // ── WEEKLY DATA ──
@@ -806,17 +886,41 @@ function render(){
   // TODAY
   const todayPanel=document.getElementById('panelToday');
   todayPanel.innerHTML='';
+  const st=calcStreak(), todayOk=done.length>0, dq=dailyQuestTask();
+  const notice=state.streakNotice&&state.streakNotice.date===tk?state.streakNotice.text:'';
+  const flameSize=Math.min(56, 30+st*1.2);
+  const streakBox=document.createElement('div');
+  streakBox.className='streak-box'+(todayOk?' lit':'');
+  streakBox.innerHTML=`
+    <div class="streak-flame" style="font-size:${flameSize}px">🔥</div>
+    <div class="streak-main">
+      <div class="streak-num">${st}<span>日連続</span></div>
+      <div class="streak-sub">${todayOk?'✅ 今日の分クリア！ 炎がもえている':'今日1つやると、炎がつながる！'}</div>
+      ${notice?`<div class="streak-notice">${notice}</div>`:''}
+    </div>
+    <div class="streak-freeze" title="お守り">🧿<b>×${state.freezes||0}</b><small>お守り</small></div>`;
+  todayPanel.appendChild(streakBox);
+  if(dq){
+    const dqDone=done.includes(dq.id);
+    const dqBox=document.createElement('div');
+    dqBox.className='dq-box'+(dqDone?' done':'');
+    dqBox.innerHTML=`<div class="dq-label">⭐ 今日のデイリークエスト</div>
+      <div class="dq-task">${dq.icon} ${dq.label} <span>ポイント2倍！ +${dq.pts*2}pt</span></div>
+      ${dqDone?'<div class="dq-clear">達成！ 🎉</div>':''}`;
+    todayPanel.appendChild(dqBox);
+  }
   tasks.forEach(task=>{
     const isDone=done.includes(task.id);
+    const isDQ=dq&&dq.id===task.id;
     const btn=document.createElement('button');
-    btn.className='task-btn'+(isDone?' done':'');
+    btn.className='task-btn'+(isDone?' done':'')+(isDQ?' dq':'');
     btn.innerHTML=`
       <div class="task-icon">${task.icon}</div>
       <div class="task-info">
         <div class="task-name${isDone?' done':''}">${task.label}</div>
         <div class="task-time">${task.time}</div>
       </div>
-      ${isDone?'<div class="task-check">✅</div>':`<div class="task-pts">+${task.pts}pt</div>`}`;
+      ${isDone?'<div class="task-check">✅</div>':`<div class="task-pts">${isDQ?'⭐':''}+${isDQ?task.pts*2:task.pts}pt</div>`}`;
     if(!isDone) btn.onclick=()=>completeTask(task);
     todayPanel.appendChild(btn);
   });
@@ -1264,8 +1368,12 @@ function undoTask(taskId){
   const task=state.tasks.find(t=>t.id===taskId);
   if(!task) return;
   state.history[tk]=done.filter(id=>id!==taskId);
-  state.total=Math.max(0, state.total-task.pts);
-  state.exch=Math.max(0, state.exch-task.pts);
+  let minus=task.pts;
+  if(state.dqBonus&&state.dqBonus[tk]&&state.dqBonus[tk].taskId===taskId){
+    minus+=state.dqBonus[tk].bonus; delete state.dqBonus[tk];
+  }
+  state.total=Math.max(0, state.total-minus);
+  state.exch=Math.max(0, state.exch-minus);
   showBoom('↩ '+task.label+'を取り消し');
   render();
 }
@@ -1300,9 +1408,18 @@ function completeTask(task){
   const done=state.history[tk]||[];
   if(done.includes(task.id)) return;
   state.history[tk]=[...done,task.id];
-  state.total+=task.pts;
-  state.exch+=task.pts;
-  showBoom('+'+task.pts+'pt ⚡');
+  const dq=dailyQuestTask();
+  const isDQ=dq&&dq.id===task.id;
+  const gain=isDQ?task.pts*2:task.pts;
+  state.total+=gain;
+  state.exch+=gain;
+  if(isDQ){
+    if(!state.dqBonus) state.dqBonus={};
+    state.dqBonus[tk]={taskId:task.id, bonus:task.pts};
+    if(typeof SFX!=='undefined') SFX.win();
+  }
+  awardFreeze();
+  showBoom(isDQ?`⭐ デイリークエスト達成！ +${gain}pt（2倍）`:'+'+task.pts+'pt ⚡');
   render();
 }
 
