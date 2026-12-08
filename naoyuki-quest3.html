@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a0f' width='192' height='192'/><text x='50%' y='50%' font-size='120' font-family='Arial' fill='%23ffd700' text-anchor='middle' dominant-baseline='central' font-weight='bold'>直</text></svg>">
+<title>直幸QUEST3 〜トキワ大陸と時の歯車〜</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fire:#ff4d00; --gold:#ffd700; --elec:#ffe600;
+  --dark:#0a0a0f; --panel:#12121e; --panel2:#1a1a2e; --border:#2a2a4a;
+  --text:#f0f0ff; --muted:#6666aa; --green:#00e676; --blue:#00b4ff; --purple:#cc44ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--dark);color:var(--text);font-family:'M PLUS Rounded 1c',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,77,0,.12) 0%,transparent 70%),
+  radial-gradient(ellipse 60% 30% at 20% 100%,rgba(0,180,255,.08) 0%,transparent 60%),
+  repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,.012) 60px,rgba(255,255,255,.012) 61px),
+  repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,.012) 60px,rgba(255,255,255,.012) 61px)}
+.wrap{max-width:480px;margin:0 auto;padding:0 12px 100px;position:relative;z-index:1}
+
+/* HEADER */
+.header{padding:16px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:30px;letter-spacing:2px;line-height:1;color:var(--gold);text-shadow:3px 3px 0 #7a3c00,0 0 30px rgba(255,215,0,.5)}
+.logo span{color:var(--fire);text-shadow:3px 3px 0 #5a1000,0 0 30px rgba(255,77,0,.6)}
+.parent-btn{background:var(--panel2);border:2px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted);font-size:12px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;transition:all .2s}
+.parent-btn.active{border-color:var(--purple);color:var(--purple)}
+
+/* FIGHTER CARD */
+.fighter-card{background:linear-gradient(135deg,#1a1a2e,#12121e);border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.fighter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fire),var(--gold),var(--elec))}
+.fighter-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.rank-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.rank-name{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:22px;letter-spacing:1px;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.pts-row{display:flex;gap:16px}
+.pts-box{text-align:right}
+.pts-label{font-size:9px;color:var(--muted);letter-spacing:1px}
+.pts-val{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:26px;letter-spacing:1px;line-height:1}
+.pts-val.gold{color:var(--gold);text-shadow:0 0 15px rgba(255,215,0,.4)}
+.pts-val.purple{color:var(--purple);text-shadow:0 0 15px rgba(204,68,255,.4)}
+.xp-labels{display:flex;justify-content:space-between;margin-bottom:4px}
+.xp-label{font-size:10px;color:var(--muted)}
+.xp-next{font-size:10px;color:var(--gold)}
+.hp-bar-bg{background:#1a1a1a;border-radius:4px;overflow:hidden;height:14px;border:1px solid rgba(255,255,255,.1)}
+.hp-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--fire) 0%,var(--gold) 60%,var(--elec) 100%);transition:width .8s cubic-bezier(.34,1.56,.64,1);position:relative}
+.hp-bar-fill::after{content:'';position:absolute;inset:2px 0;background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,transparent 100%);border-radius:2px}
+.hp-pct{font-size:10px;color:var(--gold);text-align:right;margin-top:2px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stat-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.stat-card.fire::after{background:var(--fire);box-shadow:0 0 8px var(--fire)}
+.stat-card.green::after{background:var(--green);box-shadow:0 0 8px var(--green)}
+.stat-card.purple::after{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.stat-icon{font-size:22px;margin-bottom:2px}
+.stat-num{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:24px;line-height:1}
+.stat-num.fire{color:var(--fire)}
+.stat-num.green{color:var(--green)}
+.stat-num.purple{color:var(--purple)}
+.stat-desc{font-size:10px;color:var(--muted);margin-top:1px}
+
+/* ALL DONE */
+.all-done{background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,77,0,.1));border:2px solid var(--gold);border-radius:12px;padding:12px;text-align:center;margin-bottom:10px;animation:flamePulse 1.5s infinite}
+@keyframes flamePulse{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.2)}50%{box-shadow:0 0 40px rgba(255,215,0,.5),0 0 80px rgba(255,77,0,.2)}}
+.all-done-text{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:20px;color:var(--gold);letter-spacing:1px;text-shadow:2px 2px 0 #7a3c00}
+
+/* TABS — 5タブ */
+.tabs{display:flex;gap:3px;margin-bottom:10px;background:var(--panel);border-radius:12px;padding:4px;border:2px solid var(--border)}
+.tab{flex:1;padding:9px 2px;border:none;border-radius:8px;cursor:pointer;font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:11px;letter-spacing:.5px;transition:all .2s;background:transparent;color:var(--muted);white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,rgba(255,77,0,.25),rgba(255,215,0,.1));color:var(--gold);border:1px solid rgba(255,215,0,.3);text-shadow:0 0 10px rgba(255,215,0,.4)}
+
+/* TASKS */
+.task-list{display:flex;flex-direction:column;gap:8px}
+.task-btn{width:100%;padding:14px 16px;background:var(--panel2);border:2px solid var(--border);border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;transition:all .18s;text-align:left}
+.task-btn:not(.done):active{transform:scale(.97)}
+.task-btn:not(.done):hover{border-color:var(--fire);box-shadow:0 0 20px rgba(255,77,0,.2),inset 0 0 20px rgba(255,77,0,.05);transform:translateX(4px)}
+.task-btn.done{background:rgba(0,230,118,.06);border-color:rgba(0,230,118,.3);cursor:default}
+.task-btn.done::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);box-shadow:0 0 10px var(--green);border-radius:0 2px 2px 0}
+.task-icon{font-size:32px;line-height:1;flex-shrink:0}
+.task-info{flex:1}
+.task-name{font-size:17px;font-weight:900}
+.task-name.done{color:var(--green)}
+.task-time{font-size:11px;color:var(--muted);margin-top:1px}
+.task-pts{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:20px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,.5);white-space:nowrap}
+.task-check{font-size:24px;color:var(--green)}
+
+/* REWARDS */
+.reward-balance{font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px}
+.reward-balance span{color:var(--purple);font-weight:900;font-size:18px}
+.reward-list{display:flex;flex-direction:column;gap:8px}
+.reward-card{background:var(--panel2);border:2px solid rgba(204,68,255,.2);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:all .18s}
+.reward-card.clickable{cursor:pointer}
+.reward-card.clickable:hover{border-color:var(--purple);box-shadow:0 0 20px rgba(204,68,255,.25);transform:translateY(-2px)}
+.reward-card.clickable:active{transform:scale(.97)}
+.reward-card.cant{opacity:.35;cursor:not-allowed}
+.reward-icon{font-size:32px}
+.reward-info{flex:1}
+.reward-name{font-size:16px;font-weight:900}
+.reward-cost{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:16px;color:var(--purple);margin-top:2px}
+.reward-get{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:14px;letter-spacing:1px;color:var(--purple);border:2px solid var(--purple);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.reward-pending{font-size:11px;color:var(--gold);background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:3px 8px;white-space:nowrap}
+
+/* HISTORY */
+.history-list{display:flex;flex-direction:column;gap:8px}
+.history-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:12px 14px}
+.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.history-date{font-size:12px;color:var(--muted)}
+.history-pts{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:16px;color:var(--gold)}
+.history-icons{display:flex;gap:8px}
+.history-ico{font-size:22px}
+.history-ico.off{opacity:.2;filter:grayscale(1)}
+.parent-badge{background:rgba(204,68,255,.1);border:2px solid rgba(204,68,255,.3);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13px;color:#cc88ff}
+.section-title{font-size:11px;color:var(--muted);letter-spacing:2px;margin:14px 0 6px;text-transform:uppercase}
+.reward-log-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(204,68,255,.06);border-radius:8px;margin-bottom:4px;font-size:13px}
+.reward-log-date{font-size:10px;color:var(--muted)}
+.confirm-btn{font-size:11px;font-weight:700;color:#0a0a0f;background:var(--green);border:none;border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.confirmed-badge{font-size:11px;color:var(--green);opacity:.6}
+
+/* WEEKLY REPORT */
+.report-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px}
+.report-title{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:18px;color:var(--gold);margin-bottom:10px;letter-spacing:1px}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.report-row:last-child{border-bottom:none}
+.report-val{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:16px;color:var(--gold)}
+.week-bar-wrap{margin-top:10px}
+.week-bar-label{font-size:10px;color:var(--muted);margin-bottom:4px}
+.week-bars{display:flex;gap:4px;align-items:flex-end;height:60px}
+.week-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.week-bar-inner{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--gold),var(--fire));min-height:2px;transition:height .6s cubic-bezier(.34,1.56,.64,1)}
+.week-bar-day{font-size:9px;color:var(--muted)}
+.week-bar-pt{font-size:8px;color:var(--gold)}
+.task-complete-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
+.task-complete-row:last-child{border-bottom:none}
+.mini-bar-bg{width:80px;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--fire),var(--gold))}
+
+/* PARENT SETTINGS */
+.settings-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:14px}
+.pts-input{width:70px;background:#0a0a1a;border:2px solid var(--border);border-radius:8px;color:var(--gold);font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:18px;text-align:center;padding:4px 8px;outline:none}
+.pts-input:focus{border-color:var(--gold)}
+.save-pts-btn{font-size:12px;font-weight:700;color:#0a0a0f;background:var(--gold);border:none;border-radius:8px;padding:6px 14px;cursor:pointer}
+.save-pts-btn:active{transform:scale(.96)}
+
+/* PASSCODE OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:900;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.passcode-box{background:linear-gradient(135deg,#1a1a2e,#12121e);border:2px solid var(--purple);border-radius:20px;padding:28px 24px;width:300px;text-align:center;box-shadow:0 0 60px rgba(204,68,255,.3)}
+.passcode-title{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:24px;color:var(--purple);letter-spacing:1px;margin-bottom:6px}
+.passcode-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.passcode-dots{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.passcode-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid var(--border);transition:all .2s}
+.passcode-dot.filled{background:var(--purple);border-color:var(--purple);box-shadow:0 0 8px var(--purple)}
+.passcode-dot.error{background:var(--fire);border-color:var(--fire);box-shadow:0 0 8px var(--fire)}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.numpad-btn{background:rgba(255,255,255,.05);border:2px solid var(--border);border-radius:12px;color:var(--text);font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:22px;padding:14px;cursor:pointer;transition:all .15s}
+.numpad-btn:active{background:rgba(204,68,255,.2);border-color:var(--purple);transform:scale(.94)}
+.numpad-del{font-size:16px;color:var(--muted)}
+.passcode-cancel{margin-top:12px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700}
+
+/* BOOM */
+#boom{position:fixed;top:35%;left:50%;transform:translateX(-50%);font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:40px;letter-spacing:2px;color:var(--gold);text-shadow:3px 3px 0 var(--fire),0 0 30px var(--gold);pointer-events:none;z-index:999;animation:boomUp 1.2s ease-out forwards}
+@keyframes boomUp{0%{opacity:0;transform:translateX(-50%) scale(.4) rotate(-10deg)}20%{opacity:1;transform:translateX(-50%) scale(1.4) rotate(5deg)}60%{opacity:1;transform:translateX(-50%) scale(1.1) rotate(-2deg) translateY(-30px)}100%{opacity:0;transform:translateX(-50%) scale(.9) translateY(-90px)}}
+
+/* REWARD POPUP */
+#reward-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#1a0a30,#0a0a1e);border:3px solid var(--purple);border-radius:20px;padding:28px 36px;z-index:999;text-align:center;box-shadow:0 0 60px rgba(204,68,255,.5);animation:popIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{0%{transform:translate(-50%,-50%) scale(.3) rotate(-5deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}}
+.popup-ico{font-size:48px}
+.popup-title{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:26px;color:var(--purple);letter-spacing:1px;margin:8px 0 4px;text-shadow:0 0 20px rgba(204,68,255,.6)}
+.popup-sub{font-size:13px;color:var(--muted)}
+
+.empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:2}
+
+/* STORY */
+.story-chapter{margin-bottom:20px}
+.chapter-header{background:linear-gradient(135deg,rgba(255,77,0,.12),rgba(255,215,0,.06));border:2px solid rgba(255,215,0,.2);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.chapter-title{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:15px;color:var(--gold);letter-spacing:1px}
+.chapter-range{font-size:10px;color:var(--muted);margin-top:2px}
+.scene-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px}
+.scene-num{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}
+.scene-monster{text-align:center;margin:10px 0}
+.scene-monster img{width:120px;height:120px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.04)}
+.scene-monster-name{font-size:11px;color:var(--gold);margin-top:6px;font-weight:900}
+.scene-text{font-size:13px;line-height:1.9;color:#c8c8e8}
+.scene-locked{background:rgba(255,255,255,.02);border:2px dashed rgba(255,255,255,.08);border-radius:12px;padding:14px;margin-bottom:8px;text-align:center}
+.scene-locked-text{font-size:13px;color:var(--muted)}
+.scene-locked-pt{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:14px;color:rgba(255,215,0,.4);margin-top:4px}
+
+/* MONSTER BOOK */
+.monbook-section{margin-bottom:20px}
+.monbook-section-label{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.monbook-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.monbook-card{background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center}
+.monbook-card.unlocked{border-color:rgba(255,215,0,.2)}
+.monbook-card.boss-unlocked{border-color:rgba(255,77,0,.3)}
+.monbook-card.locked-card{opacity:.4}
+.monbook-img{width:72px;height:72px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.03);margin-bottom:6px}
+.monbook-placeholder{width:72px;height:72px;border-radius:8px;background:rgba(255,255,255,.04);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:28px;filter:grayscale(1) brightness(.4)}
+.monbook-name{font-size:11px;font-weight:900;color:var(--gold);margin-bottom:2px}
+.monbook-attr{font-size:9px;color:var(--muted)}
+.monbook-locked-name{font-size:11px;font-weight:900;color:var(--muted)}
+.monbook-unlock-pt{font-size:9px;color:rgba(255,215,0,.4);margin-top:2px}
+.monbook-count{font-size:12px;color:var(--muted);margin-bottom:10px}
+.monbook-count span{color:var(--gold);font-weight:900}
+
+/* GAME TIME */
+.game-time-box{background:linear-gradient(135deg,#1a1a2e,#12121e);border:2px solid var(--border);border-radius:16px;padding:14px 18px;margin-top:16px;text-align:center;position:relative;overflow:hidden}
+.game-time-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple))}
+.game-time-label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.game-time-val{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:32px;color:var(--blue);letter-spacing:1px;text-shadow:0 0 15px rgba(0,180,255,.4);line-height:1.2}
+/* ── battle (2D ATB / FF6風) ── */
+.btl-screen{position:relative;width:100%;aspect-ratio:16/11;border-radius:14px;overflow:hidden;border:2px solid var(--border);background:#000;}
+.btl-bg{position:absolute;inset:0;background:url('images/chapter2.png') center/cover;filter:brightness(.32) saturate(.9) blur(1.5px);transform:scale(1.04);}
+.btl-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,10,.7));}
+#foeGlow{position:absolute;left:-2%;top:8%;width:56%;aspect-ratio:1;background:radial-gradient(circle,rgba(165,185,235,.55),rgba(120,140,200,.25) 45%,transparent 68%);}
+#foeSpr{position:absolute;left:6%;top:22%;width:38%;max-width:250px;mix-blend-mode:multiply;filter:contrast(1.1);animation:foeIdle 3s ease-in-out infinite;transition:opacity .8s,transform .25s;}
+@keyframes foeIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#foeSpr.foe-fwd{animation:none;transform:translateX(46px) scale(1.06);}
+#foeSpr.flash{animation:foeFlash .3s;}
+#foeEmoji{position:absolute;left:6%;top:20%;width:38%;max-width:250px;aspect-ratio:1;display:none;align-items:center;justify-content:center;font-size:min(20vw,110px);filter:drop-shadow(0 10px 16px rgba(0,0,0,.6));animation:foeIdle 3s ease-in-out infinite;transition:opacity .8s,transform .25s;}
+#foeEmoji.foe-fwd{animation:none;transform:translateX(46px) scale(1.06);}
+#foeEmoji.flash{animation:foeFlash .3s;}
+@keyframes foeFlash{0%,100%{filter:drop-shadow(0 14px 20px rgba(0,0,0,.7))}50%{filter:brightness(2.4) saturate(.3) drop-shadow(0 0 18px #fff)}}
+.hero-spr{position:absolute;width:16%;max-width:92px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(160deg,rgba(40,50,82,.92),rgba(16,22,42,.92));border:2px solid var(--border);border-radius:12px;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.hero-spr.empty{opacity:.45;border-style:dashed;}
+.hero-spr.active{border-color:var(--gold);box-shadow:0 0 16px rgba(255,209,102,.55);}
+.hero-spr.atk-fwd{transform:translateX(-30px) scale(1.08);}
+.hero-spr .em{font-size:32px;}
+.hero-spr .nm{font-size:10px;color:var(--muted);}
+.dmg{position:absolute;font-weight:bold;font-size:24px;text-shadow:0 2px 6px #000,0 0 10px rgba(0,0,0,.8);animation:dmgUp .9s forwards;pointer-events:none;z-index:5;}
+@keyframes dmgUp{0%{transform:translateY(0);opacity:1}75%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
+.btl-screen.shake{animation:scrShake .4s;}
+@keyframes scrShake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
+.cutin{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:28px;font-weight:bold;color:#fff;letter-spacing:5px;padding:12px 0;z-index:6;text-shadow:0 0 18px rgba(255,209,102,.9),0 3px 8px #000;background:linear-gradient(90deg,transparent,rgba(0,0,24,.8),transparent);animation:cutinAnim 1.1s forwards;}
+@keyframes cutinAnim{0%{transform:scaleX(.15);opacity:0}15%{transform:scaleX(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+/* FF6風コマンドウィンドウ */
+.ff-window{margin-top:10px;border-radius:10px;border:2px solid #8fa3c8;background:linear-gradient(180deg,#1a2c5e,#0d1733);box-shadow:inset 0 0 0 2px #0a1126,0 4px 14px rgba(0,0,0,.5);padding:10px;}
+.party-rows{display:grid;gap:6px;}
+.prow{display:grid;grid-template-columns:1fr 56px 44px 84px;align-items:center;gap:8px;font-size:13px;}
+.prow .pn{color:#fff;white-space:nowrap;overflow:hidden;}
+.prow.dead .pn{color:#f87171;text-decoration:line-through;}
+.prow .hp{color:#4ade80;text-align:right;}
+.prow .mp{color:#9bb6ff;text-align:right;}
+.atb{height:11px;border:1px solid #44598c;border-radius:99px;overflow:hidden;background:#0a1126;}
+.atb i{display:block;height:100%;background:linear-gradient(90deg,#4cc9f0,#ffd166);}
+.atb.full i{background:#ffd166;box-shadow:0 0 8px #ffd166;}
+.cmds{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.cmd{flex:1;min-width:84px;padding:12px 4px;border-radius:10px;border:1px solid #44598c;background:#16224a;color:#fff;font-family:inherit;font-size:13px;font-weight:bold;cursor:pointer;}
+.cmd:active{background:#233a6e;}
+.cmd.limit{flex-basis:100%;background:linear-gradient(135deg,#ff6b35,#ffd166);color:#231200;border:none;animation:limitPulse 1s infinite;}
+@keyframes limitPulse{0%,100%{box-shadow:0 0 6px rgba(255,107,53,.5)}50%{box-shadow:0 0 20px rgba(255,209,102,.95)}}
+#muteBtn{background:var(--panel2);border:2px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;padding:6px 10px;cursor:pointer;}
+.submenu{margin-top:8px;display:grid;gap:6px;}
+.subitem{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #44598c;border-radius:10px;background:#101a3a;color:#fff;font-size:13px;cursor:pointer;}
+.subitem.dis{opacity:.4;cursor:default;}
+#btlMsg{min-height:22px;margin-top:10px;font-size:13px;color:var(--text);line-height:1.7;}
+
+
+.scene-monster-emoji{width:120px;height:120px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:56px;background:rgba(255,255,255,.04);border-radius:10px;}
+.monbook-emoji{width:72px;height:72px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,.03);border-radius:8px;}
+.modal-emoji{width:100%;max-width:200px;height:200px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:88px;background:rgba(255,255,255,.05);border-radius:12px;}
+.gear-box{display:flex;align-items:center;gap:10px;background:var(--panel2);border:2px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:10px;}
+.gear-label{font-size:12px;color:var(--muted);white-space:nowrap;}
+.gear-icons{flex:1;display:flex;gap:4px;justify-content:center;font-size:20px;color:rgba(255,255,255,.15);}
+.gear-icons .on{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.7);}
+.gear-num{font-size:13px;font-weight:900;color:#ffd166;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">直幸<span>QUEST3</span></div>
+    <div style="display:flex;gap:6px;align-items:center"><button id="muteBtn" onclick="toggleMute()">🔊</button><button class="parent-btn" id="parentBtn" onclick="requestParent()">👑 親モード</button></div>
+  </div>
+
+  <!-- FIGHTER CARD -->
+  <div class="fighter-card">
+    <div class="fighter-top">
+      <div>
+        <div class="rank-label">STAGE</div>
+        <div class="rank-name" id="rankName">旅の始まり</div>
+      </div>
+      <div class="pts-row">
+        <div class="pts-box">
+          <div class="pts-label">TOTAL</div>
+          <div class="pts-val gold" id="totalPts">0</div>
+          <div style="font-size:9px;color:var(--muted)">pt</div>
+        </div>
+        <div class="pts-box">
+          <div class="pts-label">交換可能</div>
+          <div class="pts-val purple" id="exchPts">0</div>
+          <div style="font-size:9px;color:var(--muted)">pt</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="xp-labels">
+        <span class="xp-label">EXP</span>
+        <span class="xp-next" id="xpNext"></span>
+      </div>
+      <div class="hp-bar-bg"><div class="hp-bar-fill" id="xpBar" style="width:0%"></div></div>
+      <div class="hp-pct" id="xpPct">0%</div>
+    </div>
+  </div>
+
+  <!-- STAGE IMAGE -->
+  <div id="stageImageWrap" style="display:none;margin-bottom:10px;">
+    <img id="stageImg" src="" alt="ステージ画像" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:2px solid var(--border);">
+  </div>
+
+  <!-- 時の歯車 -->
+  <div class="gear-box" id="gearBox"></div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card fire"><div class="stat-icon">🔥</div><div class="stat-num fire" id="statStreak">0</div><div class="stat-desc">日連続</div></div>
+    <div class="stat-card green"><div class="stat-icon">⚔️</div><div class="stat-num green" id="statToday">0</div><div class="stat-desc">今日完了</div></div>
+    <div class="stat-card purple"><div class="stat-icon">🏆</div><div class="stat-num purple" id="statRewards">0</div><div class="stat-desc">交換済み</div></div>
+  </div>
+
+  <!-- ALL DONE -->
+  <div class="all-done" id="allDoneBanner" style="display:none">
+    <div style="font-size:28px">🏆⚡🏆</div>
+    <div class="all-done-text">今日のクエスト全クリア！最強！</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" id="tabToday"   onclick="switchTab('today')">⚔️ TODAY</button>
+    <button class="tab"        id="tabBattle"  onclick="switchTab('battle')">🆚 バトル</button>
+    <button class="tab"        id="tabRewards" onclick="switchTab('rewards')">🎁 GET</button>
+    <button class="tab"        id="tabStory"   onclick="switchTab('story')">📖 STORY</button>
+    <button class="tab"        id="tabMonbook" onclick="switchTab('monbook')">📚 図鑑</button>
+    <button class="tab"        id="tabLog"     onclick="switchTab('log')">📋 LOG</button>
+  </div>
+
+  <!-- TODAY -->
+  <div id="panelToday" class="task-list"></div>
+
+  <!-- BATTLE (QUEST2: FF6風ATBバトル) -->
+  <div id="panelBattle" style="display:none">
+    <div class="section-title" id="btlTitle">🆚 バトル</div>
+    <div class="btl-screen" id="btlScreen">
+      <div class="btl-bg"></div>
+      <div class="btl-vignette"></div>
+      <div id="foeGlow"></div>
+      <img id="foeSpr" src="images/shadowwolf.PNG" alt="てき">
+      <div id="foeEmoji"></div>
+      <div id="heroSprs"></div>
+    </div>
+    <div class="ff-window">
+      <div class="party-rows" id="partyRows"></div>
+      <div id="cmdArea"></div>
+      <div id="btlMsg">ATBゲージが溜まったら行動できる！</div>
+    </div>
+  </div>
+
+  <!-- REWARDS -->
+  <div id="panelRewards" style="display:none">
+    <div class="reward-balance">交換できるポイント：<span id="exchPts2">0</span>pt</div>
+    <div class="reward-list" id="rewardList"></div>
+  </div>
+
+  <!-- STORY -->
+  <div id="panelStory" style="display:none"></div>
+
+  <!-- MONSTER BOOK -->
+  <div id="panelMonbook" style="display:none"></div>
+
+  <!-- LOG -->
+  <div id="panelLog" style="display:none">
+    <div id="parentSection" style="display:none">
+      <div class="parent-badge">👑 親モード：設定・レポート・承認ができます</div>
+      <div class="section-title">🎮 ゲームタイトル</div>
+      <div class="settings-card" id="titleSettings"></div>
+      <div class="section-title">⚙️ タスク設定</div>
+      <div id="taskSettings"></div>
+      <div class="section-title">⚙️ ご褒美設定</div>
+      <div id="rewardSettings"></div>
+      <div class="section-title">↩ 今日の取り消し</div>
+      <div id="todayUndoList"></div>
+      <div class="section-title">📊 週間レポート</div>
+      <div class="report-card" id="weeklyReport"></div>
+      <div class="section-title">⚙️ ポイント設定</div>
+      <div class="settings-card" id="ptSettings"></div>
+      <div class="section-title">🔧 ポイント調整（動作確認用）</div>
+      <div id="pointAdjustSettings"></div>
+      <div class="section-title">⏱ ゲーム時間</div>
+      <div id="gameTimeSettings"></div>
+      <div id="pendingSection">
+        <div class="section-title">✅ 承認待ちの特典</div>
+        <div id="pendingList"></div>
+      </div>
+      <div class="section-title">🎁 交換ずみ特典</div>
+      <div id="rewardLogList"></div>
+    </div>
+    <div class="section-title">📅 これまでの記録</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <!-- GAME TIME DISPLAY -->
+  <div id="gameTimeBox" class="game-time-box">
+    <div class="game-time-label">現在のゲーム時間</div>
+    <div class="game-time-val" id="gameTimeDisplay">0時間0分</div>
+  </div>
+</div>
+
+<!-- PASSCODE OVERLAY -->
+<div class="overlay" id="passcodeOverlay" style="display:none">
+  <div class="passcode-box">
+    <div class="passcode-title">🔒 親モード</div>
+    <div class="passcode-sub">パスコードを入力してね</div>
+    <div class="passcode-dots" id="passcodeDots">
+      <div class="passcode-dot" id="dot0"></div><div class="passcode-dot" id="dot1"></div>
+      <div class="passcode-dot" id="dot2"></div><div class="passcode-dot" id="dot3"></div>
+      <div class="passcode-dot" id="dot4"></div><div class="passcode-dot" id="dot5"></div>
+      <div class="passcode-dot" id="dot6"></div><div class="passcode-dot" id="dot7"></div>
+      <div class="passcode-dot" id="dot8"></div><div class="passcode-dot" id="dot9"></div>
+    </div>
+    <div class="numpad">
+      <button class="numpad-btn" onclick="numInput('1')">1</button>
+      <button class="numpad-btn" onclick="numInput('2')">2</button>
+      <button class="numpad-btn" onclick="numInput('3')">3</button>
+      <button class="numpad-btn" onclick="numInput('4')">4</button>
+      <button class="numpad-btn" onclick="numInput('5')">5</button>
+      <button class="numpad-btn" onclick="numInput('6')">6</button>
+      <button class="numpad-btn" onclick="numInput('7')">7</button>
+      <button class="numpad-btn" onclick="numInput('8')">8</button>
+      <button class="numpad-btn" onclick="numInput('9')">9</button>
+      <button class="numpad-btn" style="opacity:.3" disabled></button>
+      <button class="numpad-btn" onclick="numInput('0')">0</button>
+      <button class="numpad-btn numpad-del" onclick="numDel()">⌫</button>
+    </div>
+    <button class="passcode-cancel" onclick="closePasscode()">キャンセル</button>
+  </div>
+</div>
+
+<script>
+// ── CONSTANTS ──
+
+const TASKS_DEFAULT = [
+  { id:'wake_up',     label:'朝６時までに起きる',    icon:'🌅', pts:5,  time:'朝' },
+  { id:'teeth_morning', label:'朝のはみがき',        icon:'🦷', pts:5,  time:'朝' },
+  { id:'dishes',      label:'食洗機の食器を片付ける', icon:'🍽️', pts:5,  time:'朝' },
+  { id:'z_kai',       label:'Z会',                  icon:'📚', pts:40, time:'朝' },
+  { id:'homework',    label:'宿題',                  icon:'✏️', pts:20, time:'帰宅後' },
+  { id:'piano',       label:'ピアノ練習',           icon:'🎹', pts:5,  time:'夕食後' },
+  { id:'bath',        label:'お風呂',                icon:'🛁', pts:5,  time:'夜' },
+  { id:'teeth',       label:'夜のはみがき',          icon:'🦷', pts:5,  time:'夜' },
+  { id:'duolingo',    label:'デュオリンゴ',         icon:'🦉', pts:10, time:'夜' },
+];
+
+const REWARDS_DEFAULT = [
+  { id:'r1', label:'ゲーム60分のびる',         icon:'🎮', cost:500, gameMin:60 },
+  { id:'r2', label:'好きなおやつ',               icon:'🍩', cost:250  },
+  { id:'r3', label:'映画1本みられる',            icon:'🎬', cost:350  },
+  { id:'r4', label:'外食で何食べるか決めていい', icon:'🍣', cost:1000 },
+];
+
+const STAGE_IMAGES = {}; // 章の扉絵ができたら追加（例 1:'images/q3cha1.png'）
+
+const STAGES = [
+  { stage:1, name:'トケイ島', min:0, max:399, color:'#94a3b8' },
+  { stage:2, name:'チラカリ城', min:400, max:899, color:'#22c55e' },
+  { stage:3, name:'ワスレ港', min:900, max:1499, color:'#06b6d4' },
+  { stage:4, name:'ツヅキ劇場', min:1500, max:2199, color:'#8b5cf6' },
+  { stage:5, name:'コダマ谷', min:2200, max:2999, color:'#ffd700' },
+  { stage:6, name:'マヨイ谷', min:3000, max:3899, color:'#f97316' },
+  { stage:7, name:'時の塔', min:3900, max:4899, color:'#38bdf8' },
+  { stage:8, name:'最終決戦', min:4900, max:Infinity, color:'#cc44ff' },
+];
+
+const ALLY_MONSTERS = [
+  { id:'chikutan', name:'チクタン', attr:'⏱️ 懐中時計', emoji:'⏱️', unlockPt:80, h:'8cm', w:'0.1kg', hp:20, atk:16, def:18, spd:24, desc:'ふたつきの懐中時計に宿る妖精。誰かが本気で動き出すと、止まった針がカチリと進む。' },
+  { id:'hatsudori', name:'ハツドリ', attr:'🐓 夜明け', emoji:'🐓', unlockPt:200, h:'40cm', w:'2kg', hp:22, atk:22, def:14, spd:28, desc:'夜明けを告げる一番鳥。「いつ起きるか」を決めた声にだけ目を覚ます。' },
+  { id:'modorin', name:'モドリン', attr:'💡 帰還', emoji:'💡', unlockPt:480, h:'15cm', w:'—', hp:24, atk:18, def:20, spd:26, desc:'どんな物にも「帰る家」があると知っている光の精霊。迷子の物をそっと元の場所へ案内する。' },
+  { id:'seiton', name:'セイトン', attr:'🐢 整頓', emoji:'🐢', unlockPt:630, h:'60cm', w:'30kg', hp:34, atk:16, def:32, spd:10, desc:'背中に棚を背負った年寄りの亀。置く場所さえ決めれば、迷子の物は出ないと教えてくれる。' },
+  { id:'nimotsun', name:'ニモツン', attr:'🎒 準備', emoji:'🎒', unlockPt:1000, h:'45cm', w:'2kg', hp:30, atk:20, def:28, spd:18, desc:'古びたカバンの精霊。前の晩に口を開けてくれる人を、ずっと待っていた。' },
+  { id:'ranta', name:'ランタ', attr:'🏮 灯り', emoji:'🏮', unlockPt:1180, h:'30cm', w:'1kg', hp:30, atk:26, def:20, spd:26, desc:'ランタンの精。暗くなりきる前に、明日の道を照らしておくのが得意。' },
+  { id:'kanerin', name:'カネリン', attr:'🔔 終わり', emoji:'🔔', unlockPt:1630, h:'12cm', w:'0.2kg', hp:32, atk:24, def:22, spd:30, desc:'終わりを知らせる鈴の精霊。チリンと鳴れば、楽しい時間にもきちんと幕が下りる。' },
+  { id:'makuru', name:'マクール', attr:'🐈 幕引き', emoji:'🐈', unlockPt:1860, h:'50cm', w:'4kg', hp:36, atk:30, def:22, spd:32, desc:'劇場の幕を引く猫。「本当に楽しい物語は、ちゃんと終わりがあるから楽しい」が口ぐせ。' },
+  { id:'miharin', name:'ミハリン', attr:'🦅 見張り', emoji:'🦅', unlockPt:2270, h:'35cm', w:'1.5kg', hp:36, atk:32, def:20, spd:40, desc:'高い木の上から道を見渡す見張り鳥。仲間に見えていない危険を、いち早く教えてくれる。' },
+  { id:'kodama', name:'コダマ', attr:'🔊 こだま', emoji:'🔊', unlockPt:2690, h:'不定(声の存在)', w:'—', hp:38, atk:26, def:30, spd:30, desc:'言葉を映すこだまの精霊。トゲのある言葉はトゲに、まっすぐな言葉はまっすぐに返す。' },
+  { id:'shirube', name:'シルベ', attr:'🪨 道しるべ', emoji:'🪨', unlockPt:3280, h:'1m', w:'120kg', hp:48, atk:24, def:42, spd:14, desc:'苔むした道しるべの石の精。方角は指すが、どの道を選ぶかは本人に決めさせる。' },
+  { id:'harisu', name:'ハリス', attr:'🦊 羅針', emoji:'🦊', unlockPt:3580, h:'70cm', w:'6kg', hp:44, atk:36, def:26, spd:40, desc:'しっぽにコンパスの針を持つ狐。北は針が教えてくれるが、行き先を決めるのは心だと知っている。' },
+  { id:'hikage', name:'ヒカゲ', attr:'☀️ 日時計', emoji:'☀️', unlockPt:4010, h:'25cm', w:'0.5kg', hp:48, atk:32, def:36, spd:30, desc:'日時計の上に座る小さな精。影の長さで「今が何時か」を言い当てる。' },
+  { id:'hibiki', name:'ヒビキ', attr:'🐉 鐘竜', emoji:'🐉', unlockPt:4340, h:'5m', w:'400kg', hp:58, atk:46, def:40, spd:36, desc:'首に大きな鐘を下げた竜。その鐘は「始まり」の合図。皇帝に声を奪われていた。' },
+  { id:'asuno', name:'アスノ', attr:'🌟 明日', emoji:'🌟', unlockPt:5350, h:'1.4m', w:'—', hp:56, atk:44, def:40, spd:42, desc:'明日のナオの姿をした光の少年。今日のナオが動いた分だけ、強くなれる。' },
+  { id:'imadora', name:'イマドラ', attr:'🐲 時竜', emoji:'🐲', unlockPt:5900, h:'10m', w:'600kg', hp:72, atk:58, def:50, spd:48, desc:'大時計の文字盤から現れた金色の時の竜。仲間たちが動かしてきた時間が、その目を覚まさせた。' },
+];
+
+const BOSS_MONSTERS = [
+  { id:'atoden', name:'アトデン', attr:'🐌 アトデ系', emoji:'🐌', unlockPt:120, h:'30cm', w:'1kg', hp:20, atk:16, def:12, spd:8, desc:'ぬめぬめしたナメクジのような魔物。触れられると「あとでいいや」という気分になって、力が抜けていく。' },
+  { id:'nebokemoyatto', name:'ネボケモヤット', attr:'😪 モヤット系', emoji:'😪', unlockPt:240, h:'不定', w:'不定', hp:22, atk:18, def:10, spd:14, desc:'ねぼけ顔の霧の魔物。群れで押し寄せて、頭をぼんやりさせる。' },
+  { id:'nemurijishi', name:'ネムリ獅子', attr:'🦁 第1章ボス', emoji:'🦁', unlockPt:280, h:'4m', w:'900kg', hp:48, atk:40, def:32, spd:18, desc:'島の広場で眠り続ける巨大な獅子。「やる気が出てから動けばいい」と、あくびの風で人を眠らせる。' },
+  { id:'chirakarin', name:'チラカリン', attr:'🧦 ウカリン系', emoji:'🧦', unlockPt:530, h:'20cm', w:'0.5kg', hp:24, atk:22, def:14, spd:30, desc:'散らばった物の陰に隠れて、足元をすくって転ばせる、ずるがしこい魔物。' },
+  { id:'chirakarigolem', name:'チラカリ・ゴーレム', attr:'📦 第2章ボス', emoji:'📦', unlockPt:740, h:'3.5m', w:'1t', hp:60, atk:44, def:48, spd:14, desc:'帰り道をなくした物たちが寄り集まってできた巨人。出しっぱなしの物を次々に投げつけてくる。' },
+  { id:'pocketukarin', name:'ポケットウカリン', attr:'👛 ウカリン系', emoji:'👛', unlockPt:1060, h:'15cm', w:'0.3kg', hp:28, atk:24, def:16, spd:34, desc:'ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物。' },
+  { id:'aserimoyatto', name:'アセリモヤット', attr:'😰 モヤット系', emoji:'😰', unlockPt:1250, h:'不定', w:'不定', hp:30, atk:28, def:16, spd:32, desc:'「急げ、急げ、間に合わないぞ！」と騒ぎ立てて、人を焦らせる霧の魔物。' },
+  { id:'wasuregarasu', name:'ワスレ・ガラス', attr:'🪶 第3章ボス', emoji:'🪶', unlockPt:1320, h:'翼開帳6m', w:'80kg', hp:58, atk:48, def:30, spd:40, desc:'確かめなかった物をすべて奪う巨大な黒い鳥。巣には世界中の忘れ物が山のように積まれている。' },
+  { id:'atoikkai', name:'アトイッカイ', attr:'☝️ アトデ系', emoji:'☝️', unlockPt:1700, h:'40cm', w:'2kg', hp:32, atk:26, def:20, spd:28, desc:'「あと一回だけ」とささやくたびに増える魔物。倒す数を先に決めると、増えなくなる。' },
+  { id:'chiramiukarin', name:'チラミウカリン', attr:'👀 ウカリン系', emoji:'👀', unlockPt:1940, h:'25cm', w:'0.4kg', hp:32, atk:28, def:18, spd:36, desc:'「ちょっとだけ見ていきなよ」と誘う魔物。見る前に終わりを決めると消えてしまう。' },
+  { id:'tsugimomiseru', name:'ツギモ・ミセール', attr:'🎭 第4章ボス', emoji:'🎭', unlockPt:2020, h:'2.2m', w:'90kg', hp:66, atk:50, def:38, spd:34, desc:'ツヅキ劇場の支配人。いちばん盛り上がる所で幕を切り、観客の時間を吸い取って大きくなる。' },
+  { id:'irairamoyatto', name:'イライラモヤット', attr:'😤 モヤット系', emoji:'😤', unlockPt:2350, h:'不定', w:'不定', hp:36, atk:32, def:20, spd:30, desc:'近くにいる者の心をむしゃくしゃさせる霧の魔物。' },
+  { id:'kikinagashi', name:'キキナガシウカリン', attr:'🙉 ウカリン系', emoji:'🙉', unlockPt:2780, h:'30cm', w:'0.6kg', hp:36, atk:32, def:22, spd:38, desc:'耳をふさいで、大事な言葉を聞き流させようとする魔物。' },
+  { id:'togekotobahebi', name:'トゲコトバ蛇', attr:'🐍 第5章ボス', emoji:'🐍', unlockPt:2880, h:'15m', w:'300kg', hp:70, atk:58, def:40, spd:38, desc:'強い言葉を食べるほど大きくなる黒い大蛇。心をつついて、乱暴な言葉を引き出そうとする。' },
+  { id:'matasen', name:'マタセン', attr:'⏸️ アトデ系', emoji:'⏸️', unlockPt:3380, h:'50cm', w:'3kg', hp:40, atk:34, def:26, spd:24, desc:'「誰かが決めてくれるまで、待っていようよ」とささやく魔物。' },
+  { id:'mayoimoyatto', name:'マヨイモヤット', attr:'🔀 モヤット系', emoji:'🔀', unlockPt:3690, h:'不定', w:'不定', hp:42, atk:36, def:24, spd:40, desc:'すべての分かれ道に分身を出して、旅人を迷わせる霧の魔物。' },
+  { id:'matasekage', name:'マタセ影', attr:'👤 第6章ボス', emoji:'👤', unlockPt:3800, h:'1.5m', w:'不明', hp:72, atk:56, def:46, spd:44, desc:'シンそっくりの姿をした影。「決めなければ失敗もしない」とささやき、足をすくませる。' },
+  { id:'girigiri', name:'ギリギリウカリン', attr:'⌛ ウカリン系', emoji:'⌛', unlockPt:4460, h:'35cm', w:'0.8kg', hp:46, atk:40, def:28, spd:42, desc:'時間ぎりぎりになるまで、体を動かせなくする魔物。' },
+  { id:'tsuzukishogun', name:'朝のツヅキ将軍', attr:'🌅 三時将軍', emoji:'🌅', unlockPt:4580, h:'2m', w:'100kg', hp:76, atk:60, def:50, spd:44, desc:'三時将軍のひとり。幻の舞台を広げて「あと一話だけ見ていけ」と誘ってくる。' },
+  { id:'chirakarishogun', name:'昼のチラカリ将軍', attr:'🌤️ 三時将軍', emoji:'🌤️', unlockPt:4700, h:'2.1m', w:'130kg', hp:80, atk:62, def:56, spd:38, desc:'三時将軍のひとり。部屋中に物をまき散らして、道をふさいでしまう。' },
+  { id:'wasureshogun', name:'夜のワスレ将軍', attr:'🌃 三時将軍', emoji:'🌃', unlockPt:4820, h:'2m', w:'95kg', hp:78, atk:64, def:48, spd:50, desc:'三時将軍のひとり。大切な鍵や道具を隠し、前の晩に準備しなかった者を閉じこめる。' },
+  { id:'atodekotei', name:'アトデ皇帝クロノ', attr:'👑 第8章ボス', emoji:'👑', unlockPt:4900, h:'1.8m', w:'70kg', hp:96, atk:74, def:66, spd:52, desc:'かつての時計職人クロノ。「あとで仕上げる」と積み上げた時計が一つも間に合わず、人々の「あとで」を集める皇帝になった。' },
+  { id:'daimadokei', name:'アトデ大魔時計', attr:'🕰️ 最終形態', emoji:'🕰️', unlockPt:6150, h:'20m', w:'不明', hp:125, atk:92, def:80, spd:64, desc:'皇帝が無数の「あとで」をまとった巨大な時計の怪物。針を逆回りさせ、まわりの時間を奪い取る。' },
+];
+
+const STORY_DATA = [
+  {
+    chapter:1, title:'第1章「トケイ島 ―一歩目の章―」', stageMin:0, stageMax:399,
+    scenes:[
+      { pt:0, monster:null, monsterImg:null, text:'新しい大陸へ向かう船の上で、ナオは見習い勇者のシンに手を差し出した。「今日から正式な仲間だ。三人旅の始まりだな」。シンが緊張した顔でその手を握り返す。ライが水平線を指さした。霧の向こうに、トキワ大陸が見えてきた。いちばん高い塔の大時計は、針がぴたりと止まったままだった。' },
+      { pt:40, monster:null, monsterImg:null, text:'港町に降り立った三人は、思わず足を止めた。町の人たちが「ちょっとまって」と口を開けたまま、石のように固まっている。足元には灰色の霧が渦を巻いていた。ライが眉をひそめる。「この霧……人の言葉に反応しているみたいだ」' },
+      { pt:80, monster:'チクタン', monsterEmoji:'⏱️', text:'止まった時計台の下で、懐中時計の妖精が小さく震えていた。「ぼくはチクタン。ぼくの針も止まっちゃった。でも、誰かが本気で動き出せば、時はまた刻めるはずなんだ」。ナオが手を差し伸べると、チクタンの針がカチリとひとつ進み、仲間になった。' },
+      { pt:120, bossName:'アトデン', bossEmoji:'🐌', text:'霧の中から、ぬめぬめしたナメクジのような魔物「アトデン」の群れがはい出してきた。触れられると「あとでいいや」という気分になって、体から力が抜けていく。ナオたちは互いに声をかけ合って気持ちを奮い立たせ、群れを追い払った。' },
+      { pt:160, monster:null, monsterImg:null, text:'町長の家へ向かう途中、歩き疲れたナオがつい口にした。「ちょっとまって、少し休んでから……」。その瞬間、足が灰色の石に変わり始める。ライが叫んだ。「いつ動くか決めろ、ナオ！」。ナオは歯を食いしばった。「次の波が岸に届いたら行く！」。波が届くと同時に、石が砕け散った。チクタンが目を丸くする。「それが『時を決める呪文』だよ！」' },
+      { pt:200, monster:'ハツドリ', monsterEmoji:'🐓', text:'丘の上の鶏小屋では、夜明けを告げる一番鳥が眠り続けていた。三人は「三つ数えたら起こそう」と決め、声をそろえて呼びかけた。鳥はぱちりと目を開ける。「わしはハツドリ。いつ起きるかを決めてくれる声を、ずっと待っておったのさ」。ハツドリが仲間になった。' },
+      { pt:240, bossName:'ネボケモヤット', bossEmoji:'😪', text:'寝ぼけた顔の「ネボケモヤット」が群れで押し寄せてきた。ハツドリがひと声鳴くと、霧がさっと晴れていく。その隙にシンが剣を振るい、初めて自分の力だけで魔物を一体倒した。「やった……！」。シンの頬が赤く染まった。' },
+      { pt:280, bossName:'ネムリ獅子', bossEmoji:'🦁', text:'島の中央の広場に、山のように大きな獅子が寝そべっていた。ネムリ獅子は大きなあくびをする。「急ぐことはない。やる気が出てから動けばいいじゃないか」。あくびの風が吹きつけ、三人のまぶたがどんどん重くなっていく。' },
+      { pt:320, monster:null, monsterImg:null, text:'ナオは重たい腕で剣を握りしめた。「やる気を待っていたら、いつまでも始まらない！」。とにかく一振りしてみると、体の奥に熱が戻ってくる。動き出した者にだけ力が宿る新技「一番斬り」だ。続いてライが新魔法「時告げの光」を放ち、眠りの霧を切り裂いた。' },
+      { pt:370, monster:null, monsterImg:null, text:'ネムリ獅子は光の粒になって消えていった。港の時計がカチリと動き出し、町の人たちが「……よし、やるか」と次々に目を覚ます。ナオの手には、最初の「時の歯車」が光っていた。そのとき空に巨大な影が浮かび、笑い声が響いた。「ひとつ動かしたくらいで、何が変わる……」。アトデ皇帝の声だった。' },
+    ]
+  },
+  {
+    chapter:2, title:'第2章「チラカリ城 ―片付けの章―」', stageMin:400, stageMax:899,
+    scenes:[
+      { pt:400, monster:null, monsterImg:null, text:'次の島へ渡るための海図を求めて、一行は山の上の古城にやって来た。ところが入口から物があふれ出していて、扉までの道がふさがっている。海図は、この城のどこかに眠っているらしい。' },
+      { pt:440, monster:null, monsterImg:null, text:'城の中には、使いっぱなしの道具、脱ぎっぱなしのマント、開いたままの本が床一面に散らばっていた。耳を澄ますと、物たちが小さな声でささやいている。「帰りたい……でも、どこへ帰ればいいの……」。ライが息をのむ。「物が、しゃべっている……？」' },
+      { pt:480, monster:'モドリン', monsterEmoji:'💡', text:'ガラクタの山の下から、ぽうっと小さな光がのぞいた。「わたしはモドリン。どんな物にも帰る家があるの。でもみんな、自分の家の場所を忘れちゃった」。ナオが「一緒に家を探そう」と言うと、モドリンはうれしそうに光って仲間になった。' },
+      { pt:530, bossName:'チラカリン', bossEmoji:'🧦', text:'散らばった物の陰から「チラカリン」が飛び出してきた。足元の物に隠れて転ばせようとする、ずるがしこい魔物だ。シンが一度つまずいたものの、三人は足元をよく見て一歩ずつ進み、チラカリンを撃退した。' },
+      { pt:580, monster:null, monsterImg:null, text:'海図はどこにも見つからない。シンがため息をついた。「もう全部ひっくり返して探しましょうよ」。ナオは首を振る。「それじゃ、もっと散らかるだけだ」。モドリンが言った。「一つずつ、家に帰してあげて」。本は本棚へ、剣は剣立てへ。家に帰った物は、ほっとしたように光って静かになった。' },
+      { pt:630, monster:'セイトン', monsterEmoji:'🐢', text:'書庫の奥では、背中に棚を背負った年寄りの亀がうとうとしていた。「わしはセイトン。わしの棚の一段一段が、物の家のしるしじゃ。置く場所さえ決めておけば、迷子の物は出ぬ」。セイトンがゆっくりうなずいて、仲間になった。' },
+      { pt:680, bossName:'アトデン', bossEmoji:'🐌', text:'片付けの途中で、アトデンが「片付けはあとでいいよ」とささやき、みんなの手がぴたりと止まった。足元に霧がたまり始める。ナオは大きく息を吸った。「この部屋を片付けたら休む！」。時を決める呪文で霧が晴れ、アトデンは逃げていった。' },
+      { pt:740, bossName:'チラカリ・ゴーレム', bossEmoji:'📦', text:'大広間に入ると、残っていたガラクタががらがらと集まり、巨大なゴーレムの姿になった。「使ったら出しっぱなし。それがおまえたちにとって楽なんだろう？」。チラカリ・ゴーレムが体から物を次々に投げつけ、一行は押しつぶされそうになる。' },
+      { pt:800, monster:null, monsterImg:null, text:'ナオはあることに気づいた。ゴーレムの体は、帰り道をなくした物たちが寄り集まってできている。新技「整列斬り」で物を一つずつ切り離すと、ライが新魔法「帰還の魔法」でそれぞれを元の場所へ送り届けた。セイトンの棚に物が戻るたびに、ゴーレムの体が崩れていく。' },
+      { pt:860, monster:null, monsterImg:null, text:'最後に残ったかけらの中から、海図が現れた。片付いた大広間に、窓から光が差しこむ。城主の老騎士がほほえんだ。「使ったら戻す。それだけで、城は守られるのじゃ」。二つ目の時の歯車が光った。モドリンは、ナオのかばんの中に小さな「物の家」を作ってくれた。' },
+    ]
+  },
+  {
+    chapter:3, title:'第3章「ワスレ港 ―忘れ物の章―」', stageMin:900, stageMax:1499,
+    scenes:[
+      { pt:900, monster:null, monsterImg:null, text:'海図を手に、一行は港町ワスレ港にたどり着いた。次の島へ渡る船は、夜明けに一度だけ出る。そして乗れるのは、準備をすっかり終えた旅人だけだという。' },
+      { pt:950, monster:null, monsterImg:null, text:'桟橋には、船に乗り遅れた旅人たちが座りこんでいた。「切符を忘れた」「靴を片方忘れた」と口々に嘆いている。見上げると、屋根の上を黒い鳥の群れが、光る物をくわえて飛んでいった。' },
+      { pt:1000, monster:'ニモツン', monsterEmoji:'🎒', text:'宿の物置で、古びたカバンがもぞもぞと動いた。「わたしはニモツン。ずっと待ってたの。前の晩に、わたしの口を開けてくれる人を」。ナオがそっとカバンを開けると、ニモツンはにっこり笑って仲間になった。' },
+      { pt:1060, bossName:'ポケットウカリン', bossEmoji:'👛', text:'路地で「ポケットウカリン」が飛びかかってきた。ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物だ。ナオの銀貨がころころ転がり出す。慌てて拾い集め、三人で力を合わせて撃退した。' },
+      { pt:1120, monster:null, monsterImg:null, text:'その晩、ニモツンが「出発の儀式」を教えてくれた。前の晩に袋を整えて、明日使う物を並べておく儀式だ。ナオは「朝やればいいよ」と言いかけたが、足元にさっと霧がたまる。「……夕飯を食べたらやる！」。呪文で霧は晴れた。けれどそのころシンは、もうぐっすり眠りこんでいた。' },
+      { pt:1180, monster:'ランタ', monsterEmoji:'🏮', text:'夕飯のあと、窓辺にランタンの精が灯った。「ぼくはランタ。暗くなりきる前に、明日の道を照らしておこう」。ランタの灯りの下で、ナオは袋の中身を一つずつ並べた。ただ、光の剣だけは「いつも持ってるから大丈夫」と、確かめなかった。ランタが仲間になった。' },
+      { pt:1250, bossName:'アセリモヤット', bossEmoji:'😰', text:'夜明け、船に乗る直前に「アセリモヤット」が現れ、「急げ、急げ、間に合わないぞ！」と騒ぎ立てた。ナオたちは焦りながらも何とか撃退し、すべりこむように船に飛び乗った。寝坊したシンは、靴ひもをほどいたままだった。' },
+      { pt:1320, bossName:'ワスレ・ガラス', bossEmoji:'🪶', text:'海の真ん中で、巨大な黒い鳥が空を覆った。「確かめなかった物は、ぜんぶわしの物だ！」。ワスレ・ガラスの巣には、世界中の忘れ物が山のように積まれている。ナオが剣を抜こうとすると……鞘が空っぽだった。光の剣は、宿の枕元に置き忘れたままだった。' },
+      { pt:1400, monster:null, monsterImg:null, text:'剣のないナオを、ニモツンとランタが助けた。ランタが巣の中を照らし出し、ナオは思い切って巣へ飛びこむ。一つずつ指をさして確かめていくと、自分の剣が見つかった。光の剣を握ったナオは、新技「確かめの一閃」を放つ。ライも新魔法「前夜の灯」でカラスの目をくらませた。' },
+      { pt:1470, monster:null, monsterImg:null, text:'ワスレ・ガラスは小さなカラスに戻り、忘れ物は光になって持ち主たちのもとへ帰っていった。ナオは剣を見つめてつぶやく。「次からは、出る前に指をさして確かめる」。シンも寝坊を反省して、うなずいた。三つ目の時の歯車を受け取ると、ニモツンはナオのカバンに住むことになった。' },
+    ]
+  },
+  {
+    chapter:4, title:'第4章「ツヅキ劇場 ―終わりを決める章―」', stageMin:1500, stageMax:2199,
+    scenes:[
+      { pt:1500, monster:null, monsterImg:null, text:'船は霧の深い森の島に着いた。森の奥から、楽しそうな音楽と笑い声が聞こえてくる。たどり着いた建物の看板には、こう書かれていた。「ツヅキ劇場　本日も終演なし」' },
+      { pt:1560, monster:null, monsterImg:null, text:'劇場の中では、何日も座ったままの観客たちが舞台を見つめていた。ひげは伸び放題で、服はほこりだらけ。それでも目は舞台に釘付けで、口々につぶやいている。「あと一幕だけ……あと一幕だけ……」' },
+      { pt:1630, monster:'カネリン', monsterEmoji:'🔔', text:'入口の柱の陰で、小さな鈴の精霊がしょんぼりしていた。「わたしはカネリン。終わりを知らせる鈴なの。でもここでは、誰もわたしを鳴らしてくれない」。ナオが「僕たちが鳴らすよ」と約束すると、カネリンはチリンと鳴って仲間になった。' },
+      { pt:1700, bossName:'アトイッカイ', bossEmoji:'☝️', text:'客席の通路で「アトイッカイ」が現れた。「あと一回だけ」とささやくたびに増えていく魔物だ。倒しても倒しても「あと一回」と数が増える。ライが叫んだ。「倒す数を先に決めろ！五体倒したら走り抜けるぞ！」。数を決めて戦うと、アトイッカイは増えなくなった。' },
+      { pt:1780, monster:null, monsterImg:null, text:'ふと舞台に目をやると、勇者の冒険劇が演じられていた。思わず見入ってしまうほど面白い。幕が下りる、と思った瞬間、「さあ、続きは……？」と次の幕が上がる。気がつくと、ナオもシンも客席に座りこんでいた。カネリンの呼ぶ声が、どんどん遠くなっていく。' },
+      { pt:1860, monster:'マクール', monsterEmoji:'🐈', text:'舞台袖から、幕を引く役目の猫がひょいと顔を出した。「この劇場の幕は、いちばん盛り上がるところで切られるんだ。続きが見たくなるように、わざとね」。その言葉にナオははっと我に返った。「わざと……？」。マクールが仲間になった。' },
+      { pt:1940, bossName:'チラミウカリン', bossEmoji:'👀', text:'席を立とうとすると、「チラミウカリン」が「ちょっとだけ見ていきなよ」と誘ってきた。ナオは目をそらして剣を構える。「見る前に、どこで終わるかを決める！」。迷いのない一太刀で、チラミウカリンは消えていった。' },
+      { pt:2020, bossName:'ツギモ・ミセール', bossEmoji:'🎭', text:'舞台の上に、無数の幕をマントのようにまとった支配人が現れた。「わしは何も悪くない。おまえたちが自分で見続けているだけさ。次が気になるだろう？」。ツギモ・ミセールは観客たちの時間を吸い取って、みるみる大きくなっていく。' },
+      { pt:2110, monster:null, monsterImg:null, text:'ナオは剣を握りしめた。「次が気になるのは、おまえの仕掛けのせいだ。終わりは、僕が決める！」。新技「幕引き斬り」が支配人のマントを切り裂く。ライが新魔法「終幕の鐘」を唱えると、カネリンの鈴が劇場中に響き渡った。観客たちが次々に目を覚ましていく。' },
+      { pt:2190, monster:null, monsterImg:null, text:'劇場に初めて幕が下り、大きな拍手がわき起こった。観客たちは「面白かった。また明日来よう」と笑顔で帰っていく。マクールが幕を整えながら言った。「本当に楽しい物語はね、ちゃんと終わりがあるから楽しいんだ」。四つ目の時の歯車が光った。' },
+    ]
+  },
+  {
+    chapter:5, title:'第5章「コダマ谷 ―まっすぐな言葉の章―」', stageMin:2200, stageMax:2999,
+    scenes:[
+      { pt:2200, monster:null, monsterImg:null, text:'一行は深い谷に入った。声を出すと、何度もこだまして返ってくる不思議な谷だ。谷底をのぞきこむと、黒くて長い影がゆっくりと動いていた。' },
+      { pt:2270, monster:'ミハリン', monsterEmoji:'🦅', text:'谷の入口の高い木の上に、見張り鳥がとまっていた。「ぼくはミハリン。高いところから道を見渡して、危ない場所を教えるのが仕事なんだ。この谷はぼくが案内するよ」。ミハリンが仲間になった。' },
+      { pt:2350, bossName:'イライラモヤット', bossEmoji:'😤', text:'「イライラモヤット」が現れた。近くにいる者の心を、むしゃくしゃさせる魔物だ。一行はいら立ちながらも何とか撃退した。けれどナオの胸には、小さなモヤが残ったままだった。' },
+      { pt:2430, monster:null, monsterImg:null, text:'谷を進んでいくと、ミハリンが声をかけた。「ナオ、その岩、ぐらぐらしてるよ」。ナオはむっとして言い返す。「わかってるって！」。その言葉が谷にこだまして、トゲに変わって跳ね返ってきた。トゲはミハリンの羽をかすめていった。' },
+      { pt:2510, monster:null, monsterImg:null, text:'しばらくして、またミハリンが言った。「その先は霧で崖が見えないよ、気をつけて」。ナオは振り向きもせずに叫ぶ。「わかってるってば！ちょっとまってて！」。トゲの言葉がミハリンにまっすぐ刺さり、ミハリンは地面に落ちた。「ちょっとまって」の言葉で霧も濃くなる。次の瞬間、ナオは崖から足を踏み外した。' },
+      { pt:2600, monster:null, monsterImg:null, text:'ライがとっさにナオの手をつかみ、間一髪で引き上げた。ナオは震えながら、傷ついて飛べなくなったミハリンを見つめる。「ミハリンには……僕に見えていないものが見えてたんだ。それなのに、僕は……」' },
+      { pt:2690, monster:'コダマ', monsterEmoji:'🔊', text:'岩陰から、こだまの精霊が顔を出した。「わたしはコダマ。この谷は言葉を映すの。トゲのある言葉はトゲになって、まっすぐな言葉はまっすぐ返ってくる」。ナオはミハリンの前にひざをついた。「ごめん。教えてくれて、ありがとう」。やわらかなこだまが響き、ミハリンの羽が治っていく。コダマが仲間になった。' },
+      { pt:2780, bossName:'キキナガシウカリン', bossEmoji:'🙉', text:'「キキナガシウカリン」が現れ、一行の耳をふさいで言葉を聞き流させようとした。ナオは目を閉じて、ミハリンの声だけに耳を澄ます。「右から来るよ！」。その声を聞き逃さず、ナオは一撃で魔物を倒した。' },
+      { pt:2880, bossName:'トゲコトバ蛇', bossEmoji:'🐍', text:'谷底で、黒い大蛇が鎌首をもたげた。トゲコトバ蛇は、強い言葉を食べるほど大きくなる。「さあ、もっと言え。『わかってる！』『うるさい！』と」。蛇は一行の心をつついて、乱暴な言葉を引き出そうとする。' },
+      { pt:2980, monster:null, monsterImg:null, text:'ミハリンが「ナオ、今だよ！」と叫んだ。ナオはまっすぐに答える。「わかった。三つ数えたら行く！」。トゲのないその言葉が谷に響き、新技「まっすぐ斬り」が蛇を捉えた。ライの新魔法「こだま返し」で、蛇が吐き出したトゲはすべて消えた。蛇は小さくなって逃げていき、ミハリンは再び空へ舞い上がった。五つ目の時の歯車を手に入れた。' },
+    ]
+  },
+  {
+    chapter:6, title:'第6章「マヨイ谷 ―自分で決める章―」', stageMin:3000, stageMax:3899,
+    scenes:[
+      { pt:3000, monster:null, monsterImg:null, text:'コダマ谷を抜けると、分かれ道だらけの「マヨイ谷」が広がっていた。そのとき突然、地面が崩れ、ナオとライが谷底へ落ちてしまった。崖の上に残されたのは、シンひとりだけだった。' },
+      { pt:3090, monster:null, monsterImg:null, text:'シンは崖のふちで叫んだ。「ナオさん！ どうすればいいですか？ 早く指示をください！」。けれど返事はない。立ち尽くすシンの足元から、黒い影がじわりと伸びてきた。' },
+      { pt:3180, monster:null, monsterImg:null, text:'シンは、今朝の出発前のことを思い出していた。ナオに「シン、そろそろ準備しよう」と声をかけられて、「わかってますって！」と言い返したのだ。ナオは少し困ったように笑って、こう言った。「……僕もコダマ谷で、同じことを言ってたな。じゃあシン、いつやるか決めて教えてくれる？」。シンは今になって、その言葉の意味が少しわかった気がした。' },
+      { pt:3280, monster:'シルベ', monsterEmoji:'🪨', text:'シンの前で、苔むした道しるべの石がごとりと動いた。「わしはシルベ。わしは道の方角を指すだけじゃ。どの道を選ぶかは、おまえが決めることじゃよ」。シルベが仲間になった。' },
+      { pt:3380, bossName:'マタセン', bossEmoji:'⏸️', text:'「マタセン」が現れた。「誰かが決めてくれるまで、待っていようよ」とささやく魔物だ。シンはひとりで剣を構える。手は震えていたが、「待たない！」と叫んで踏みこみ、ぎこちないながらもマタセンを追い払った。' },
+      { pt:3480, monster:null, monsterImg:null, text:'そのころ谷底では、ライがナオに言った。「崖を登る道を探すか？」。ナオは首を横に振る。「シンを信じて待とう。シンなら、きっと自分で決められる」。ライはふっと笑った。「おまえも、すっかり師匠らしくなったな」' },
+      { pt:3580, monster:'ハリス', monsterEmoji:'🦊', text:'コンパスの針をしっぽに持つ狐が、シンの前に現れた。「おれはハリス。北がどっちかは、この針が教えてくれる。でも、どこへ行くかを決めるのは、おまえの心だ」。シンはシルベの示す方角とハリスの針を見比べ、自分の頭で考えて、ナオたちを助けに行く道を選んだ。ハリスが仲間になった。' },
+      { pt:3690, bossName:'マヨイモヤット', bossEmoji:'🔀', text:'「マヨイモヤット」が三つの道すべてに分身を出し、シンを迷わせた。シンは深呼吸して、シルベとハリスの力を借りる。影の向きを見比べて本物を見抜き、一撃で倒した。' },
+      { pt:3800, bossName:'マタセ影', bossEmoji:'👤', text:'谷底へ続く道の前に、シンとそっくりの姿をした影が立ちふさがった。「決めなければ、失敗もしない。誰かが来るまで、ここで待っていればいいんだ」。マタセ影の言葉に、シンの足がすくむ。けれどシンは顔を上げた。「失敗してもいい。自分で決めたいんだ！」。シンの手に光の弓が現れ、新技「決断の矢」が影を射抜いた。' },
+      { pt:3890, monster:null, monsterImg:null, text:'影が晴れると、シンはロープを下ろしてナオとライを引き上げた。ナオはシンの肩に手を置く。「ありがとう、シン。自分で決めたんだな」。シンを信じて待ち続けたナオは、仲間を守る新技「見守りの構え」を身につけていた。ライも、進む道を照らす新魔法「導きの星」を覚えた。六つ目の時の歯車が光った。' },
+    ]
+  },
+  {
+    chapter:7, title:'第7章「時の塔 ―真実の章―」', stageMin:3900, stageMax:4899,
+    scenes:[
+      { pt:3900, monster:null, monsterImg:null, text:'六つの歯車が一斉に光ると、海の向こうに天まで届く塔が浮かび上がった。「時の塔」だ。てっぺんの大時計は、針が止まったまま。一行は、この塔にアトデ皇帝がいると確信した。' },
+      { pt:4010, monster:'ヒカゲ', monsterEmoji:'☀️', text:'塔の入口には大きな日時計があり、その上に小さな精が座っていた。「わしはヒカゲ。影の長さで時を知る。今が何時かを知っている者だけが、この塔を登れるのじゃ」。ナオが影を読んで時刻を言い当てると、ヒカゲは満足そうにうなずいて仲間になった。' },
+      { pt:4120, monster:null, monsterImg:null, text:'塔の壁には、古い絵が描かれていた。昔、クロノという時計職人がいた。クロノは「時間はいくらでもある」と言って、作りかけの時計を「あとで仕上げる」と積み上げ続けた。そして約束の日、ひとつも間に合わなかった。その悔しさから、クロノは人々の「あとで」を集める皇帝になったのだった。' },
+      { pt:4230, bossName:'アトデンの大群', bossEmoji:'🐌', text:'階段を、アトデンの大群が埋め尽くしていた。シンが青ざめる。「こんなにたくさん、全部なんて無理ですよ……」。ナオは剣を構えた。「全部いっぺんにはやらない。目の前の一段からだ！」。一段ずつ順番に倒していくと、気がつけば大群を突破していた。' },
+      { pt:4340, monster:'ヒビキ', monsterEmoji:'🐉', text:'塔の中ほどで、大きな鐘を首に下げた竜がうずくまっていた。「わしはヒビキ。わしの鐘は始まりの合図じゃ。だが皇帝に声を奪われてしまった」。ナオは約束した。「必ず取り戻す」。ヒビキが仲間になった。' },
+      { pt:4460, bossName:'ギリギリウカリン', bossEmoji:'⌛', text:'「ギリギリウカリン」が現れた。時間ぎりぎりになるまで動かせなくする魔物だ。足元の階段が崩れ始めたが、ナオたちは早めに次の階へ向かう準備を済ませていた。だから慌てることなく、落ち着いて魔物を倒すことができた。' },
+      { pt:4580, bossName:'朝のツヅキ将軍', bossEmoji:'🌅', text:'最初に現れたのは、三時将軍のひとり、朝のツヅキ将軍だった。幻の舞台を広げて「あと一話だけ見ていけ」と誘ってくる。ナオはカネリンの鈴を手に取り、「ここまで」と決めて自分で鳴らした。幻が消え、将軍は膝をついた。' },
+      { pt:4700, bossName:'昼のチラカリ将軍', bossEmoji:'🌤️', text:'二人目の昼のチラカリ将軍は、部屋中に物をまき散らして道をふさいだ。モドリンが物の家を見つけ、セイトンの棚に一つずつ帰していく。片付いた道を一気に駆け抜けて、ナオたちは将軍を打ち破った。' },
+      { pt:4820, bossName:'夜のワスレ将軍', bossEmoji:'🌃', text:'三人目の夜のワスレ将軍は、最上階へ続く扉の鍵を隠してしまった。けれどナオは、前の晩にニモツンと持ち物を確かめていた。ランタの灯りで照らすと、カバンの中に鍵がちゃんと入っている。「確かめておいてよかった！」。扉が開き、将軍は崩れ落ちた。' },
+      { pt:4890, monster:null, monsterImg:null, text:'三人の将軍の姿が一つに重なり、光になって消えていった。ナオは新技「三刻連斬」を、ライは新魔法「時渡りの風」を身につけていた。七つ目の時の歯車が光る。最上階の扉の向こうから、ゆっくりとした拍手が聞こえてきた。「よく来た……だが、急ぐことはない」' },
+    ]
+  },
+  {
+    chapter:8, title:'第8章「最終決戦 ―今この時の章―」', stageMin:4900, stageMax:Infinity,
+    scenes:[
+      { pt:4900, bossName:'アトデ皇帝クロノ', bossEmoji:'👑', text:'最上階では、止まった大時計の前の玉座に、アトデ皇帝クロノが座っていた。「勇者たちよ、休むがいい。明日の自分が、全部やってくれる」。甘い声が部屋に響き、三人の体がずしりと重くなっていく。' },
+      { pt:5050, bossName:'アトデ混成軍', bossEmoji:'😈', text:'皇帝が手を上げると、アトデ系、モヤット系、ウカリン系の魔物が一斉に押し寄せてきた。けれどこれまでの仲間たちが、次々に力を貸してくれる。ハツドリが鳴き、モドリンが光り、ミハリンが空から道を示す。みんなの力で、一行は玉座への道を切り開いた。' },
+      { pt:5200, monster:null, monsterImg:null, text:'皇帝はナオに幻を見せた。片付けもせず、準備もせず、劇場で見続けて、「明日やる」と言い続けるナオの姿。その道の先には、何も持たずにうつむいた「明日のナオ」が立っていた。ナオの膝から力が抜けていく。' },
+      { pt:5350, monster:'アスノ', monsterEmoji:'🌟', text:'そのとき、光でできた少年が幻の中に現れた。「僕はアスノ。明日の君だよ。今日の君が動いた分だけ、僕は強くなれるんだ」。ナオは立ち上がって叫んだ。「明日の僕を強くするのは……今日の僕だ！」。幻が砕け散り、アスノが仲間になった。' },
+      { pt:5500, bossName:'巨大アトデン', bossEmoji:'🐌', text:'皇帝は、集めた「あとで」の霧から巨大なアトデンを呼び出した。シンが迷わず「決断の矢」を放ち、ライが「導きの星」で弱点を照らす。ナオの「一番斬り」がとどめを刺した。' },
+      { pt:5700, monster:null, monsterImg:null, text:'皇帝が叫んだ。「なぜ急ぐ。時間はいくらでもあるのだぞ！」。ナオは静かに答えた。「時間はあるよ。でも『今』は、一回しかないんだ」。その言葉に、皇帝の顔がわずかに揺れた。' },
+      { pt:5900, monster:'イマドラ', monsterEmoji:'🐲', text:'大時計の文字盤が光り、中から金色の竜が現れた。「わしはイマドラ、時の竜。おまえたちがこの大陸で動かしてきた時間が、わしを目覚めさせたのだ」。イマドラは最後の仲間になった。ヒビキの鐘にも、声が戻った。' },
+      { pt:6150, bossName:'アトデ大魔時計', bossEmoji:'🕰️', text:'皇帝は怒りに震え、集めてきた無数の「あとで」を体にまとった。その体がふくれあがり、巨大な時計の怪物「アトデ大魔時計」に姿を変える。針を逆回りさせて、まわりの時間を奪い取ろうとしてくる。' },
+      { pt:6400, monster:null, monsterImg:null, text:'ナオ、ライ、シン、そして十六の仲間たちが声をそろえた。「今、やる！」。ナオの「今の剣」、ライの「今の光」、シンの決断の矢が一つに重なる。合体技「イマ・ブレイク（今この時の一撃）」が大魔時計の真ん中を貫いた。' },
+      { pt:6700, monster:null, monsterImg:null, text:'大時計の針が、ゆっくりと前へ動き出した。ヒビキの鐘が鳴り響き、大陸中の人たちが「よし、やるか」と動き始める。光の中に、職人の姿に戻ったクロノがいた。「わしは……本当は、ずっと始めたかったのだ」。ナオはほほえんだ。「今からでも、遅くないよ」。クロノは作りかけの時計の前に座り、静かに手を動かし始めた。八つ目の時の歯車が、大時計の中心にはまった。第3シーズン・完。' },
+      { pt:7000, monster:null, monsterImg:null, text:'【エピローグ】動き出したトキワ大陸で、祝いの祭りが開かれた。ツヅキ劇場では最後の公演の幕が下り、観客たちは笑顔で家へ帰っていく。シンは自分だけの旅のきまりを紙に書いて、カバンにしまった。その夜、ナオは明日の持ち物を並べて一つずつ指をさして確かめ、ランタの灯りを消して眠りについた。窓の外では、星空の向こうにまた新しい影が浮かんでいた。今日を動かした分だけ、明日の旅は強くなる。' },
+    ]
+  },
+];
+
+// ── STATE ──
+function today(){
+  const d=new Date();
+  const jst=new Date(d.getTime()+9*60*60*1000);
+  return jst.toISOString().split('T')[0];
+}
+function newId(){ return 'c'+Date.now()+Math.floor(Math.random()*1000); }
+function load(){
+  try{ const s=localStorage.getItem('naoyuki_quest3'); return s?JSON.parse(s):null; }catch(e){return null;}
+}
+function save(s){ try{localStorage.setItem('naoyuki_quest3',JSON.stringify(s));}catch(e){} }
+
+const DEFAULT_STATE = {
+  total:0, exch:0, history:{}, rewards:[], pendingRewards:[],
+  passcode: '9999',
+  heroName: 'ナオ',
+  tasks: TASKS_DEFAULT.map(t=>({...t})),
+  rewardList: REWARDS_DEFAULT.map(r=>({...r})),
+  gameTimeMinutes: 0,
+  gameTimeVisible: true,
+  gameTimeLog: [],
+};
+let state = load() || JSON.parse(JSON.stringify(DEFAULT_STATE));
+if(!state.tasks)          state.tasks          = TASKS_DEFAULT.map(t=>({...t}));
+if(!state.rewardList)     state.rewardList     = REWARDS_DEFAULT.map(r=>({...r}));
+if(!state.pendingRewards) state.pendingRewards = [];
+if(!state.passcode)       state.passcode       = '9999';
+if(!state.heroName)       state.heroName       = 'ナオ';
+if(state.gameTimeMinutes === undefined) state.gameTimeMinutes = 0;
+if(state.gameTimeVisible === undefined) state.gameTimeVisible = true;
+if(!state.gameTimeLog)    state.gameTimeLog    = [];
+
+// ゲーム時間のごほうびを30分→60分に更新（既に遊んでいる場合の保存データも自動で直す）
+(function migrateGameReward(){
+  const def = REWARDS_DEFAULT.find(r=>r.gameMin);
+  const cur = state.rewardList.find(r=>r.id===def.id);
+  if(cur && cur.gameMin === undefined){
+    cur.label = def.label;
+    cur.gameMin = def.gameMin;
+    save(state);
+  }
+})();
+
+// 新しいタスクを自動追加（古いlocalStorageでもポイントは残す）
+const existingTaskIds = state.tasks.map(t => t.id);
+const newTasksToAdd = TASKS_DEFAULT.filter(t => !existingTaskIds.includes(t.id));
+if(newTasksToAdd.length > 0) {
+  state.tasks = [...newTasksToAdd, ...state.tasks];
+  save(state); // 更新を保存
+}
+
+let parentMode = false;
+let currentTab = 'today';
+
+function getTasks()  { return state.tasks; }
+function getRewards(){ return state.rewardList; }
+
+// ── STAGE HELPERS ──
+function getStage(pts){ return STAGES.find(s=>pts>=s.min&&pts<=s.max)||STAGES[0]; }
+function getNextStage(pts){ const i=STAGES.findIndex(s=>pts>=s.min&&pts<=s.max); return STAGES[i+1]||null; }
+
+function calcStreak(){
+  let count=0;
+  const d=new Date();
+  const jst=new Date(d.getTime()+9*60*60*1000);
+  const tk=today();
+  for(let i=0;i<365;i++){
+    const x=new Date(jst);
+    x.setDate(jst.getDate()-i);
+    const key=x.toISOString().split('T')[0];
+    const done=state.history[key]||[];
+    if(done.length===0&&key!==tk) break;
+    if(done.length>0) count++;
+  }
+  return count;
+}
+
+// ── WEEKLY DATA ──
+function getWeekDates(){
+  const dates=[];
+  const d=new Date();
+  const jst=new Date(d.getTime()+9*60*60*1000);
+  for(let i=6;i>=0;i--){
+    const x=new Date(jst);
+    x.setDate(jst.getDate()-i);
+    dates.push(x.toISOString().split('T')[0]);
+  }
+  return dates;
+}
+function getWeekStats(){
+  const tasks=getTasks();
+  const dates=getWeekDates();
+  let totalPts=0, totalDone=0, totalPossible=0;
+  const dailyPts=[];
+  const taskCounts={};
+  tasks.forEach(t=>{ taskCounts[t.id]=0; });
+  dates.forEach(date=>{
+    const done=state.history[date]||[];
+    let dp=0;
+    tasks.forEach(t=>{
+      totalPossible+=t.pts;
+      if(done.includes(t.id)){ dp+=t.pts; totalDone++; taskCounts[t.id]=(taskCounts[t.id]||0)+1; }
+    });
+    totalPts+=dp;
+    dailyPts.push({date,pts:dp});
+  });
+  return {totalPts,totalDone,totalPossible,dailyPts,taskCounts,dates};
+}
+
+// ── RENDER ──
+function render(){
+  save(state);
+  const tasks=getTasks();
+  const tk=today();
+  const done=state.history[tk]||[];
+  const stage=getStage(state.total);
+  const next=getNextStage(state.total);
+  const pct=next?Math.round((state.total-stage.min)/(next.min-stage.min)*100):100;
+
+  document.getElementById('rankName').textContent=stage.name;
+  document.getElementById('rankName').style.color=stage.color;
+  document.getElementById('rankName').style.textShadow=`2px 2px 0 rgba(0,0,0,.5),0 0 20px ${stage.color}`;
+  document.getElementById('totalPts').textContent=state.total.toLocaleString();
+  document.getElementById('exchPts').textContent=state.exch.toLocaleString();
+  document.getElementById('exchPts2').textContent=state.exch.toLocaleString();
+  document.getElementById('xpBar').style.width=pct+'%';
+  document.getElementById('xpPct').textContent=pct+'%';
+  document.getElementById('xpNext').textContent=next?`次のステージまで ${next.min-state.total}pt`:'最強ステージ！';
+
+  document.getElementById('statStreak').textContent=calcStreak();
+  document.getElementById('statToday').textContent=done.length;
+  document.getElementById('statRewards').textContent=state.rewards.length;
+
+  document.getElementById('allDoneBanner').style.display=tasks.every(t=>done.includes(t.id))?'block':'none';
+
+  // 時の歯車：各章の最後の節まで進むと1つ手に入る（全8つ）
+  const gearPts=STORY_DATA.map(ch=>ch.scenes[9].pt);
+  const gears=gearPts.filter(p=>state.total>=p).length;
+  document.getElementById('gearBox').innerHTML=
+    `<span class="gear-label">⚙️ 時の歯車</span><span class="gear-icons">${gearPts.map((p,i)=>`<span class="${i<gears?'on':''}">⚙</span>`).join('')}</span><span class="gear-num">${gears}/8</span>`;
+
+  // STAGE IMAGE
+  const stageImgWrap=document.getElementById('stageImageWrap');
+  const stageImgEl=document.getElementById('stageImg');
+  if(STAGE_IMAGES[stage.stage]){
+    stageImgEl.src=STAGE_IMAGES[stage.stage];
+    stageImgWrap.style.display='block';
+  } else {
+    stageImgWrap.style.display='none';
+  }
+
+  // TODAY
+  const todayPanel=document.getElementById('panelToday');
+  todayPanel.innerHTML='';
+  tasks.forEach(task=>{
+    const isDone=done.includes(task.id);
+    const btn=document.createElement('button');
+    btn.className='task-btn'+(isDone?' done':'');
+    btn.innerHTML=`
+      <div class="task-icon">${task.icon}</div>
+      <div class="task-info">
+        <div class="task-name${isDone?' done':''}">${task.label}</div>
+        <div class="task-time">${task.time}</div>
+      </div>
+      ${isDone?'<div class="task-check">✅</div>':`<div class="task-pts">+${task.pts}pt</div>`}`;
+    if(!isDone) btn.onclick=()=>completeTask(task);
+    todayPanel.appendChild(btn);
+  });
+
+  // REWARDS
+  const rewardList=document.getElementById('rewardList');
+  rewardList.innerHTML='';
+  getRewards().forEach(r=>{
+    const canAfford=state.exch>=r.cost;
+    const pending=state.pendingRewards.filter(p=>p.rewardId===r.id&&!p.confirmed).length;
+    const card=document.createElement('div');
+    card.className='reward-card'+(canAfford?' clickable':' cant');
+    card.innerHTML=`
+      <div class="reward-icon">${r.icon}</div>
+      <div class="reward-info">
+        <div class="reward-name">${r.label}</div>
+        <div class="reward-cost">${r.cost}pt</div>
+      </div>
+      ${pending?`<div class="reward-pending">⏳ 承認待ち</div>`:canAfford?'<div class="reward-get">GET!</div>':''}`;
+    if(canAfford) card.onclick=()=>redeemReward(r);
+    rewardList.appendChild(card);
+  });
+
+  document.getElementById('parentSection').style.display=parentMode?'block':'none';
+  if(parentMode){ renderTitleSettings(); renderTaskSettings(); renderRewardSettings(); renderTodayUndo(); renderWeeklyReport(); renderPtSettings(); renderPointAdjust(); renderGameTimeSettings(); renderPending(); renderRewardLog(); }
+  updateGameTimeDisplay();
+
+  // History
+  const histList=document.getElementById('historyList');
+  histList.innerHTML='';
+  const dates=Object.keys(state.history).sort((a,b)=>b.localeCompare(a)).slice(0,14);
+  if(dates.length===0){
+    histList.innerHTML='<div class="empty">まだ記録がないよ！<br>クエストをクリアして<br>記録を作ろう⚔️</div>';
+  } else {
+    dates.forEach(date=>{
+      const dl=state.history[date]||[];
+      const earned=tasks.filter(t=>dl.includes(t.id)).reduce((s,t)=>s+t.pts,0);
+      const card=document.createElement('div');
+      card.className='history-card';
+      const icons=tasks.map(t=>`<span class="history-ico${dl.includes(t.id)?'':' off'}">${t.icon}</span>`).join('');
+      card.innerHTML=`<div class="history-top"><div class="history-date">${date===tk?'🟢 今日':date}</div><div class="history-pts">+${earned}pt</div></div><div class="history-icons">${icons}</div>`;
+      histList.appendChild(card);
+    });
+  }
+}
+
+function renderStory(){
+  const panel=document.getElementById('panelStory');
+  if(STORY_DATA.length===0){ panel.innerHTML='<div class="empty">ストーリーデータを読み込み中...</div>'; return; }
+  let html='';
+  STORY_DATA.forEach(ch=>{
+    html+=`<div class="story-chapter">
+      <div class="chapter-header">
+        <div class="chapter-title">📖 ${ch.title}</div>
+        <div class="chapter-range">Stage ${ch.stageMin}〜${ch.stageMax===Infinity?'':ch.stageMax}pt</div>
+      </div>`;
+    ch.scenes.forEach((sc,idx)=>{
+      const num=`${ch.chapter}-${idx+1}`;
+      const unlocked=state.total>=sc.pt;
+      if(unlocked){
+        html+=`<div class="scene-card">
+          <div class="scene-num">第${num}節 ／ ${sc.pt}pt解放</div>
+          ${sc.monsterImg?`<div class="scene-monster"><img src="${sc.monsterImg}" alt="${sc.monster}"><div class="scene-monster-name">✨ ${sc.monster} が仲間に！</div></div>`
+            :sc.monster?`<div class="scene-monster"><div class="scene-monster-emoji">${sc.monsterEmoji||'❓'}</div><div class="scene-monster-name">✨ ${sc.monster} が仲間に！</div></div>`:''}
+          ${sc.bossImg?`<div class="scene-monster" style="border-color:rgba(255,77,0,.4);background:rgba(255,77,0,.05)"><img src="${sc.bossImg}" alt="${sc.bossName}" style="filter:drop-shadow(0 0 8px rgba(255,77,0,.6))"><div class="scene-monster-name" style="color:var(--fire)">⚔️ ${sc.bossName} が立ちはだかる！</div></div>`
+            :sc.bossName?`<div class="scene-monster" style="border-color:rgba(255,77,0,.4);background:rgba(255,77,0,.05)"><div class="scene-monster-emoji">${sc.bossEmoji||'❓'}</div><div class="scene-monster-name" style="color:var(--fire)">⚔️ ${sc.bossName} が立ちはだかる！</div></div>`:''}
+          <div class="scene-text">${sc.text.replace(/ナオ/g, state.heroName||'ナオ')}</div>
+        </div>`;
+      } else {
+        html+=`<div class="scene-locked">
+          <div class="scene-locked-text">🔒 ?????</div>
+          <div class="scene-locked-pt">${sc.pt}pt で解放</div>
+        </div>`;
+      }
+    });
+    html+='</div>';
+  });
+  panel.innerHTML=html;
+}
+
+function renderMonbook(){
+  const panel=document.getElementById('panelMonbook');
+  const allyUnlocked=ALLY_MONSTERS.filter(m=>state.total>=m.unlockPt).length;
+  const bossUnlocked=BOSS_MONSTERS.filter(m=>state.total>=m.unlockPt).length;
+
+  let html=`<div class="monbook-section">
+    <div class="monbook-section-label">⚔️ 仲間モンスター</div>
+    <div class="monbook-count">解放済み <span>${allyUnlocked}</span> / ${ALLY_MONSTERS.length}体</div>
+    <div class="monbook-grid">`;
+
+  ALLY_MONSTERS.forEach(m=>{
+    const unlocked=state.total>=m.unlockPt;
+    if(unlocked){
+      html+=`<div class="monbook-card unlocked" onclick="showMonDetail('${m.id}','ally')">
+        ${m.img?`<img class="monbook-img" src="${m.img}" alt="${m.name}">`:`<div class="monbook-emoji">${m.emoji||'❓'}</div>`}
+        <div class="monbook-name">${m.name}</div>
+        <div class="monbook-attr">${m.attr}</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">${m.h} / ${m.w}</div>
+      </div>`;
+    } else {
+      html+=`<div class="monbook-card locked-card">
+        <div class="monbook-placeholder">？</div>
+        <div class="monbook-locked-name">？？？</div>
+        <div class="monbook-unlock-pt">${m.unlockPt}ptで解放</div>
+      </div>`;
+    }
+  });
+
+  html+=`</div></div>
+  <div class="monbook-section">
+    <div class="monbook-section-label">💀 敵モンスター</div>
+    <div class="monbook-count">遭遇済み <span>${bossUnlocked}</span> / ${BOSS_MONSTERS.length}体</div>
+    <div class="monbook-grid">`;
+
+  BOSS_MONSTERS.forEach(m=>{
+    const unlocked=state.total>=m.unlockPt;
+    if(unlocked){
+      html+=`<div class="monbook-card boss-unlocked" onclick="showMonDetail('${m.id}','boss')">
+        ${m.img?`<img class="monbook-img" src="${m.img}" alt="${m.name}">`:`<div class="monbook-emoji">${m.emoji||'❓'}</div>`}
+        <div class="monbook-name" style="color:var(--fire)">${m.name}</div>
+        <div class="monbook-attr">${m.attr}</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:2px">${m.h} / ${m.w}</div>
+      </div>`;
+    } else {
+      html+=`<div class="monbook-card locked-card">
+        <div class="monbook-placeholder">？</div>
+        <div class="monbook-locked-name">？？？</div>
+        <div class="monbook-unlock-pt">${m.unlockPt}ptで解放</div>
+      </div>`;
+    }
+  });
+
+  html+='</div></div>';
+  panel.innerHTML=html;
+}
+function showMonDetail(id, type){
+  const mons = type==='ally' ? ALLY_MONSTERS : BOSS_MONSTERS;
+  const m = mons.find(x=>x.id===id);
+  if(!m) return;
+  const modal = document.createElement('div');
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;display:flex;align-items:center;justify-content:center';
+  modal.onclick=(e)=>{if(e.target===modal) modal.remove()};
+  const box = document.createElement('div');
+  box.style.cssText='background:linear-gradient(135deg,#1a1a2e,#12121e);border:2px solid var(--border);border-radius:16px;padding:24px;width:90%;max-width:380px;max-height:80vh;overflow-y:auto';
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px">
+      <div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:1px">${m.attr}</div>
+        <div style="font-family:'Bangers','M PLUS Rounded 1c';font-size:24px;color:${type==='boss'?'var(--fire)':'var(--gold)'};font-weight:900">${m.name}</div>
+      </div>
+      <button onclick="this.closest('div').parentElement.parentElement.remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>
+    </div>
+    ${m.img?`<img src="${m.img}" style="width:100%;max-width:200px;height:200px;object-fit:contain;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:16px">`:`<div class="modal-emoji">${m.emoji||'❓'}</div>`}
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:12px;margin-bottom:12px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+        <div><span style="color:var(--muted)">身長</span><div style="color:var(--gold);font-weight:900">${m.h}</div></div>
+        <div><span style="color:var(--muted)">体重</span><div style="color:var(--gold);font-weight:900">${m.w}</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:12px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase">⚔️ ステータス</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+        <div style="text-align:center"><span style="color:var(--muted)">HP</span><div style="color:var(--fire);font-weight:900;font-size:18px">${m.hp}</div></div>
+        <div style="text-align:center"><span style="color:var(--muted)">ATK</span><div style="color:var(--fire);font-weight:900;font-size:18px">${m.atk}</div></div>
+        <div style="text-align:center"><span style="color:var(--muted)">DEF</span><div style="color:var(--gold);font-weight:900;font-size:18px">${m.def}</div></div>
+        <div style="text-align:center"><span style="color:var(--muted)">SPD</span><div style="color:var(--green);font-weight:900;font-size:18px">${m.spd}</div></div>
+      </div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;color:#c8c8e8;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase">📖 紹介文</div>
+      ${m.desc}
+    </div>
+    <button onclick="this.closest('div').parentElement.remove()" style="width:100%;background:var(--panel2);border:2px solid var(--border);color:var(--text);border-radius:8px;padding:8px;cursor:pointer;font-weight:700;font-family:'M PLUS Rounded 1c'">閉じる</button>
+  `;
+  modal.appendChild(box);
+  document.body.appendChild(modal);
+}
+
+function renderTitleSettings(){
+  const panel=document.getElementById('titleSettings');
+  panel.innerHTML=`
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">ゲーム名</div>
+      <input type="text" id="gameTitle" style="background:#0a0a1a;border:1px solid var(--border);border-radius:8px;color:var(--gold);font-family:'Bangers','M PLUS Rounded 1c';font-size:16px;font-weight:900;padding:8px 10px;outline:none;width:100%;box-sizing:border-box" value="${state.gameTitle||'直幸QUEST'}">
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">※ ホーム画面のタイトルに反映されます</div>
+    </div>
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">主人公の名前</div>
+      <input type="text" id="heroNameInput" style="background:#0a0a1a;border:1px solid var(--border);border-radius:8px;color:var(--green);font-family:'M PLUS Rounded 1c';font-size:16px;font-weight:900;padding:8px 10px;outline:none;width:100%;box-sizing:border-box" value="${state.heroName||'ナオ'}">
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">※ ストーリーの主人公名に反映されます</div>
+    </div>
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">🔒 親モードのパスワード変更</div>
+      <input type="tel" id="newPasscode" maxlength="10" placeholder="新しいパスワード（数字）" style="background:#0a0a1a;border:1px solid var(--border);border-radius:8px;color:var(--purple);font-family:'M PLUS Rounded 1c';font-size:16px;font-weight:900;padding:8px 10px;outline:none;width:100%;box-sizing:border-box;letter-spacing:4px">
+      <input type="tel" id="newPasscodeConfirm" maxlength="10" placeholder="もう一度入力" style="background:#0a0a1a;border:1px solid var(--border);border-radius:8px;color:var(--purple);font-family:'M PLUS Rounded 1c';font-size:16px;font-weight:900;padding:8px 10px;outline:none;width:100%;box-sizing:border-box;letter-spacing:4px;margin-top:6px">
+      <div id="passcodeMsg" style="font-size:11px;margin-top:6px;color:var(--muted)">現在：${state.passcode.length}桁のパスワードが設定されています</div>
+    </div>
+    <button onclick="saveTitleSettings()" style="width:100%;background:var(--purple);border:none;color:#0a0a0f;border-radius:8px;padding:8px;font-weight:700;cursor:pointer;font-family:'M PLUS Rounded 1c'">すべて保存</button>
+  `;
+}
+
+function saveTitleSettings(){
+  // ゲーム名
+  const titleInput=document.getElementById('gameTitle');
+  if(titleInput) state.gameTitle=titleInput.value.trim()||'直幸QUEST';
+  // 主人公名
+  const heroInput=document.getElementById('heroNameInput');
+  if(heroInput && heroInput.value.trim()) state.heroName=heroInput.value.trim();
+  // パスワード変更
+  const np=document.getElementById('newPasscode');
+  const nc=document.getElementById('newPasscodeConfirm');
+  const msg=document.getElementById('passcodeMsg');
+  if(np && np.value){
+    if(!/^\d+$/.test(np.value)){ if(msg) msg.style.color='var(--fire)'; if(msg) msg.textContent='❌ 数字のみ入力してください'; save(state); return; }
+    if(np.value.length<4){ if(msg) msg.style.color='var(--fire)'; if(msg) msg.textContent='❌ 4桁以上で設定してください'; save(state); return; }
+    if(np.value!==nc.value){ if(msg) msg.style.color='var(--fire)'; if(msg) msg.textContent='❌ パスワードが一致しません'; save(state); return; }
+    state.passcode=np.value;
+    if(np) np.value=''; if(nc) nc.value='';
+  }
+  save(state);
+  document.querySelector('.logo').innerHTML=`${state.gameTitle.split('QUEST')[0]}<span>QUEST</span>`;
+  renderTitleSettings();
+  showBoom('✓ 保存完了');
+}
+
+function saveGameTitle(){
+  saveTitleSettings();
+}
+
+function renderTaskSettings(){
+  const tasks=getTasks();
+  let html='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">☝️ 上下ボタンで順番を変更できます</div>';
+  tasks.forEach((t,i)=>{
+    const isFirst=i===0, isLast=i===tasks.length-1;
+    html+=`<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="flex:1;display:flex;align-items:center;gap:8px">
+        <span style="font-size:20px">${t.icon}</span>
+        <div>
+          <div style="font-weight:900;color:var(--text)">${t.label}</div>
+          <div style="font-size:10px;color:var(--muted)">${t.pts}pt / ${t.time}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button onclick="moveTask(${i},-1)" style="background:${isFirst?'rgba(255,255,255,.05)':'var(--panel2)'};border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:6px;padding:4px 8px;cursor:${isFirst?'default':'pointer'};font-size:12px" ${isFirst?'disabled':''}>▲</button>
+        <button onclick="moveTask(${i},1)" style="background:${isLast?'rgba(255,255,255,.05)':'var(--panel2)'};border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:6px;padding:4px 8px;cursor:${isLast?'default':'pointer'};font-size:12px" ${isLast?'disabled':''}>▼</button>
+      </div>
+    </div>`;
+  });
+  document.getElementById('taskSettings').innerHTML=html;
+}
+
+function renderRewardSettings(){
+  const rewards=getRewards();
+  let html='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">☝️ 上下ボタンで順番を変更できます</div>';
+  rewards.forEach((r,i)=>{
+    const isFirst=i===0, isLast=i===rewards.length-1;
+    html+=`<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="flex:1;display:flex;align-items:center;gap:8px">
+        <span style="font-size:20px">${r.icon}</span>
+        <div>
+          <div style="font-weight:900;color:var(--text)">${r.label}</div>
+          <div style="font-size:10px;color:var(--muted)">${r.cost}pt で交換</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button onclick="moveReward(${i},-1)" style="background:${isFirst?'rgba(255,255,255,.05)':'var(--panel2)'};border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:6px;padding:4px 8px;cursor:${isFirst?'default':'pointer'};font-size:12px" ${isFirst?'disabled':''}>▲</button>
+        <button onclick="moveReward(${i},1)" style="background:${isLast?'rgba(255,255,255,.05)':'var(--panel2)'};border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:6px;padding:4px 8px;cursor:${isLast?'default':'pointer'};font-size:12px" ${isLast?'disabled':''}>▼</button>
+      </div>
+    </div>`;
+  });
+  document.getElementById('rewardSettings').innerHTML=html;
+}
+
+function moveTask(idx,dir){
+  const tasks=state.tasks;
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=tasks.length) return;
+  [tasks[idx],tasks[newIdx]]=[tasks[newIdx],tasks[idx]];
+  save(state);
+  render();
+  renderTaskSettings();
+}
+
+function moveReward(idx,dir){
+  const rewards=state.rewardList;
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=rewards.length) return;
+  [rewards[idx],rewards[newIdx]]=[rewards[newIdx],rewards[idx]];
+  save(state);
+  render();
+  renderRewardSettings();
+}
+
+function renderWeeklyReport(){
+  const tasks=getTasks();
+  const ws=getWeekStats();
+  const maxPts=Math.max(...ws.dailyPts.map(d=>d.pts),1);
+  const DAY=['日','月','火','水','木','金','土'];
+  const bars=ws.dailyPts.map(d=>{
+    const h=Math.max(Math.round((d.pts/maxPts)*52),2);
+    const dayName=DAY[new Date(d.date+'T12:00:00').getDay()];
+    return `<div class="week-bar-col"><div class="week-bar-pt">${d.pts>0?d.pts:''}</div><div class="week-bar-inner" style="height:${h}px"></div><div class="week-bar-day">${dayName}</div></div>`;
+  }).join('');
+  const taskRows=tasks.map(t=>{
+    const cnt=ws.taskCounts[t.id]||0;
+    const pct=Math.round(cnt/7*100);
+    return `<div class="task-complete-row"><span>${t.icon} ${t.label}</span><div style="display:flex;align-items:center;gap:8px"><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${pct}%"></div></div><span style="font-size:11px;color:var(--gold);width:28px;text-align:right">${cnt}/7</span></div></div>`;
+  }).join('');
+  document.getElementById('weeklyReport').innerHTML=`
+    <div class="report-title">📊 今週（7日間）</div>
+    <div class="report-row"><span>獲得ポイント合計</span><span class="report-val">${ws.totalPts}pt</span></div>
+    <div class="report-row"><span>クリアしたクエスト</span><span class="report-val">${ws.totalDone}回</span></div>
+    <div class="report-row"><span>達成率</span><span class="report-val">${ws.totalPossible>0?Math.round(ws.totalPts/ws.totalPossible*100):0}%</span></div>
+    <div class="week-bar-wrap"><div class="week-bar-label">日別ポイント</div><div class="week-bars">${bars}</div></div>
+    <div style="margin-top:12px"><div class="week-bar-label" style="margin-bottom:6px">タスク別 達成状況</div>${taskRows}</div>`;
+}
+
+function renderPtSettings(){
+  const tasks=getTasks();
+  const rewards=getRewards();
+  let th='<div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:10px">⚔️ タスク</div>';
+  tasks.forEach((t,i)=>{
+    th+=`<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input style="${inputSt()};width:46px;text-align:center;font-size:22px" id="ticon_${i}" value="${t.icon}">
+        <input style="${inputSt()};flex:1;font-size:14px;font-weight:700" id="tlabel_${i}" value="${t.label}">
+        <input style="${inputSt()};width:58px;text-align:center;font-size:14px" id="ttime_${i}" value="${t.time}">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:11px;color:var(--muted)">ポイント</span>
+        <input class="pts-input" style="width:60px" id="tpts_${i}" type="number" min="1" max="999" value="${t.pts}">
+        <span style="font-size:11px;color:var(--muted)">pt</span>
+        <div style="flex:1"></div>
+        <button onclick="deleteTask(${i})" style="background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.3);color:#ff6644;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;font-weight:700">🗑 削除</button>
+      </div></div>`;
+  });
+  th+=`<button onclick="addTask()" style="width:100%;background:rgba(0,230,118,.08);border:1px dashed rgba(0,230,118,.3);color:var(--green);border-radius:10px;padding:10px;cursor:pointer;font-size:13px;font-weight:700;margin-bottom:6px">＋ タスクを追加する</button>`;
+  let rh='<div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:14px 0 10px">🎁 ご褒美</div>';
+  rewards.forEach((r,i)=>{
+    rh+=`<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;margin-bottom:8px">
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input style="${inputSt()};width:46px;text-align:center;font-size:22px" id="ricon_${i}" value="${r.icon}">
+        <input style="${inputSt()};flex:1;font-size:14px;font-weight:700" id="rlabel_${i}" value="${r.label}">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:11px;color:var(--muted)">交換ポイント</span>
+        <input class="pts-input" style="width:70px;color:var(--purple)" id="rcost_${i}" type="number" min="1" max="9999" value="${r.cost}">
+        <span style="font-size:11px;color:var(--muted)">pt</span>
+        <div style="flex:1"></div>
+        <button onclick="deleteReward(${i})" style="background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.3);color:#ff6644;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;font-weight:700">🗑 削除</button>
+      </div></div>`;
+  });
+  rh+=`<button onclick="addReward()" style="width:100%;background:rgba(204,68,255,.08);border:1px dashed rgba(204,68,255,.3);color:var(--purple);border-radius:10px;padding:10px;cursor:pointer;font-size:13px;font-weight:700;margin-bottom:6px">＋ ご褒美を追加する</button>`;
+  document.getElementById('ptSettings').innerHTML=th+rh+`<div style="text-align:right;margin-top:12px"><button class="save-pts-btn" onclick="saveSettings()">💾 保存する</button></div>`;
+}
+
+function inputSt(){
+  return "background:#0a0a1a;border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'M PLUS Rounded 1c',sans-serif;padding:6px 8px;outline:none";
+}
+
+function addTask(){ saveSettings(true); state.tasks.push({id:newId(),label:'新しいタスク',icon:'⭐',pts:10,time:'いつでも'}); save(state); render(); renderPtSettings(); }
+function deleteTask(i){ if(state.tasks.length<=1){showBoom('タスクは1つ必要！');return;} saveSettings(true); state.tasks.splice(i,1); save(state); render(); renderPtSettings(); }
+function addReward(){ saveSettings(true); state.rewardList.push({id:newId(),label:'新しいご褒美',icon:'🎁',cost:100}); save(state); render(); renderPtSettings(); }
+function deleteReward(i){ if(state.rewardList.length<=1){showBoom('ご褒美は1つ必要！');return;} saveSettings(true); state.rewardList.splice(i,1); save(state); render(); renderPtSettings(); }
+
+function saveSettings(silent){
+  state.tasks.forEach((t,i)=>{
+    const icon=document.getElementById('ticon_'+i), label=document.getElementById('tlabel_'+i);
+    const time=document.getElementById('ttime_'+i), pts=document.getElementById('tpts_'+i);
+    if(icon) t.icon=icon.value.trim()||t.icon;
+    if(label) t.label=label.value.trim()||t.label;
+    if(time) t.time=time.value.trim()||t.time;
+    if(pts){const v=parseInt(pts.value);if(!isNaN(v)&&v>0)t.pts=v;}
+  });
+  state.rewardList.forEach((r,i)=>{
+    const icon=document.getElementById('ricon_'+i), label=document.getElementById('rlabel_'+i);
+    const cost=document.getElementById('rcost_'+i);
+    if(icon) r.icon=icon.value.trim()||r.icon;
+    if(label) r.label=label.value.trim()||r.label;
+    if(cost){const v=parseInt(cost.value);if(!isNaN(v)&&v>0)r.cost=v;}
+  });
+  save(state);
+  if(!silent){showBoom('保存完了！✓');render();}
+}
+function savePtSettings(){ saveSettings(false); }
+
+function renderPointAdjust(){
+  const el=document.getElementById('pointAdjustSettings');
+  if(!el) return;
+  el.innerHTML=`
+    <div style="background:rgba(255,77,0,.05);border:1px solid rgba(255,77,0,.25);border-radius:12px;padding:12px;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--fire);margin-bottom:10px">⚠️ ステージ画像などの確認用です。通常プレイには使わないでください。</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--muted);min-width:90px">累積ポイント</span>
+        <input type="number" id="adjustTotal" min="0" max="99999" value="${state.total}" style="${inputSt()};width:90px;text-align:right;color:var(--gold);font-weight:900;font-size:16px">
+        <span style="font-size:11px;color:var(--muted)">pt</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <span style="font-size:12px;color:var(--muted);min-width:90px">交換可能ポイント</span>
+        <input type="number" id="adjustExch" min="0" max="99999" value="${state.exch}" style="${inputSt()};width:90px;text-align:right;color:var(--purple);font-weight:900;font-size:16px">
+        <span style="font-size:11px;color:var(--muted)">pt</span>
+      </div>
+      <button onclick="applyPointAdjust()" style="width:100%;background:rgba(255,77,0,.2);border:1px solid rgba(255,77,0,.4);color:var(--fire);border-radius:8px;padding:8px;font-weight:700;cursor:pointer;font-family:'M PLUS Rounded 1c',sans-serif">適用してステージを確認</button>
+    </div>`;
+}
+
+function applyPointAdjust(){
+  const tEl=document.getElementById('adjustTotal');
+  const eEl=document.getElementById('adjustExch');
+  if(tEl){const v=parseInt(tEl.value);if(!isNaN(v)&&v>=0)state.total=v;}
+  if(eEl){const v=parseInt(eEl.value);if(!isNaN(v)&&v>=0)state.exch=v;}
+  save(state);
+  render();
+  showBoom('ポイント変更 ✓');
+}
+
+function renderTodayUndo(){
+  const tk=today();
+  const done=state.history[tk]||[];
+  const tasks=getTasks();
+  const completed=tasks.filter(t=>done.includes(t.id));
+  const list=document.getElementById('todayUndoList');
+  if(completed.length===0){
+    list.innerHTML='<div style="font-size:13px;color:var(--muted);padding:8px 0">今日完了したタスクはありません</div>';
+    return;
+  }
+  list.innerHTML='';
+  completed.forEach(t=>{
+    const item=document.createElement('div');
+    item.className='reward-log-item';
+    item.innerHTML=`
+      <span>${t.icon} ${t.label}</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-family:'Bangers','M PLUS Rounded 1c',sans-serif;color:var(--gold)">${t.pts}pt</span>
+        <button onclick="undoTask('${t.id}')" style="background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.3);color:#ff6644;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;font-weight:700">↩ 取り消す</button>
+      </div>`;
+    list.appendChild(item);
+  });
+}
+
+function undoTask(taskId){
+  const tk=today();
+  const done=state.history[tk]||[];
+  if(!done.includes(taskId)) return;
+  const task=state.tasks.find(t=>t.id===taskId);
+  if(!task) return;
+  state.history[tk]=done.filter(id=>id!==taskId);
+  state.total=Math.max(0, state.total-task.pts);
+  state.exch=Math.max(0, state.exch-task.pts);
+  showBoom('↩ '+task.label+'を取り消し');
+  render();
+}
+
+function renderPending(){
+  const pending=state.pendingRewards.filter(p=>!p.confirmed);
+  const list=document.getElementById('pendingList');
+  if(pending.length===0){ list.innerHTML='<div style="font-size:13px;color:var(--muted);padding:8px 0">承認待ちの特典はありません</div>'; return; }
+  list.innerHTML='';
+  pending.forEach((p)=>{
+    const item=document.createElement('div'); item.className='reward-log-item';
+    item.innerHTML=`<span>${p.icon} ${p.label}</span><div style="display:flex;align-items:center;gap:8px"><span class="reward-log-date">${p.date}</span><button class="confirm-btn" onclick="confirmReward(${state.pendingRewards.indexOf(p)})">あげた✓</button></div>`;
+    list.appendChild(item);
+  });
+}
+
+function renderRewardLog(){
+  const confirmed=state.pendingRewards.filter(p=>p.confirmed);
+  const list=document.getElementById('rewardLogList');
+  if(confirmed.length===0){ list.innerHTML='<div style="font-size:13px;color:var(--muted);padding:8px 0">まだありません</div>'; return; }
+  list.innerHTML='';
+  [...confirmed].reverse().forEach(r=>{
+    const item=document.createElement('div'); item.className='reward-log-item';
+    item.innerHTML=`<span>${r.icon} ${r.label}</span><div style="display:flex;align-items:center;gap:8px"><span class="reward-log-date">${r.date}</span><span class="confirmed-badge">あげた✓</span></div>`;
+    list.appendChild(item);
+  });
+}
+
+// ── ACTIONS ──
+function completeTask(task){
+  const tk=today();
+  const done=state.history[tk]||[];
+  if(done.includes(task.id)) return;
+  state.history[tk]=[...done,task.id];
+  state.total+=task.pts;
+  state.exch+=task.pts;
+  showBoom('+'+task.pts+'pt ⚡');
+  render();
+}
+
+function redeemReward(r){
+  if(state.exch<r.cost) return;
+
+  // ゲーム時間のごほうびは、親モードの認証なしでその場で時間を追加する
+  if(r.gameMin){
+    const next=(state.gameTimeMinutes||0)+r.gameMin;
+    if(next>600){ showBoom('ゲーム時間の上限（10時間）です'); return; }
+    state.gameTimeMinutes=next;
+    const jst=new Date(Date.now()+9*60*60*1000);
+    state.gameTimeLog.push({
+      date:(jst.getMonth()+1)+'/'+jst.getDate(),
+      label:'ごほうび交換：'+r.label,
+      delta:r.gameMin,
+    });
+  }
+
+  state.exch-=r.cost;
+  state.rewards.push({...r,date:today()});
+  state.pendingRewards.push({...r,rewardId:r.id,date:today(),confirmed:false});
+  showRewardPopup(r);
+  if(r.gameMin) updateGameTimeDisplay();
+  render();
+}
+
+function confirmReward(idx){
+  if(state.pendingRewards[idx]) state.pendingRewards[idx].confirmed=true;
+  render();
+}
+
+function showBoom(text){
+  const old=document.getElementById('boom'); if(old) old.remove();
+  const el=document.createElement('div'); el.id='boom'; el.textContent=text;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1200);
+}
+
+function showRewardPopup(r){
+  const old=document.getElementById('reward-popup'); if(old) old.remove();
+  const el=document.createElement('div'); el.id='reward-popup';
+  el.innerHTML=`<div class="popup-ico">${r.icon}</div><div class="popup-title">交換完了！</div><div style="font-size:16px;font-weight:900;margin:6px 0">${r.label}</div><div class="popup-sub">親に見せてね🎉</div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2200);
+}
+
+function switchTab(tab){
+  currentTab=tab;
+  const panels={today:'panelToday',battle:'panelBattle',rewards:'panelRewards',story:'panelStory',monbook:'panelMonbook',log:'panelLog'};
+  const tabs={today:'tabToday',battle:'tabBattle',rewards:'tabRewards',story:'tabStory',monbook:'tabMonbook',log:'tabLog'};
+  Object.keys(panels).forEach(t=>{
+    document.getElementById(panels[t]).style.display=t===tab?'block':'none';
+    document.getElementById(tabs[t]).className='tab'+(t===tab?' active':'');
+  });
+  if(tab==='today') document.getElementById('panelToday').style.cssText='display:flex;flex-direction:column;gap:8px';
+  if(tab==='story') renderStory();
+  if(tab==='monbook') renderMonbook();
+  if(tab==='battle') initBattle();
+  if(typeof playBgm==='function'&&AU.ctx&&!state.muted){
+    const w=(tab==='battle')?'battle':'home';
+    if(AU.bgmName!==w) playBgm(w);
+  }
+}
+
+// ── PASSCODE ──
+let passcodeInput='';
+function requestParent(){
+  if(parentMode){ exitParent(); return; }
+  passcodeInput=''; updateDots();
+  document.getElementById('passcodeOverlay').style.display='flex';
+}
+function closePasscode(){ document.getElementById('passcodeOverlay').style.display='none'; passcodeInput=''; }
+function numInput(n){
+  const code=state.passcode||'9999';
+  if(passcodeInput.length>=code.length) return;
+  passcodeInput+=n; updateDots();
+  if(passcodeInput.length===code.length){
+    setTimeout(()=>{
+      if(passcodeInput===code){
+        closePasscode(); parentMode=true;
+        const btn=document.getElementById('parentBtn');
+        btn.textContent='👤 直幸モード'; btn.className='parent-btn active';
+        switchTab('log'); render();
+      } else {
+        const code2=state.passcode||'9999';
+        for(let i=0;i<code2.length;i++) document.getElementById('dot'+i).className='passcode-dot error';
+        setTimeout(()=>{ passcodeInput=''; updateDots(); },700);
+      }
+    },100);
+  }
+}
+function numDel(){ if(passcodeInput.length>0){passcodeInput=passcodeInput.slice(0,-1);updateDots();} }
+function updateDots(){
+  const code=state.passcode||'9999';
+  for(let i=0;i<10;i++){
+    const dot=document.getElementById('dot'+i);
+    if(!dot) continue;
+    if(i<code.length){
+      dot.style.display='';
+      dot.className='passcode-dot'+(i<passcodeInput.length?' filled':'');
+    } else {
+      dot.style.display='none';
+    }
+  }
+}
+function exitParent(){
+  parentMode=false;
+  const btn=document.getElementById('parentBtn');
+  btn.textContent='👑 親モード'; btn.className='parent-btn';
+  render();
+}
+
+// ── GAME TIME ──
+function updateGameTimeDisplay(){
+  const box=document.getElementById('gameTimeBox');
+  if(!box) return;
+  box.style.display=(state.gameTimeVisible===false)?'none':'block';
+  const mins=state.gameTimeMinutes||0;
+  const absH=Math.floor(Math.abs(mins)/60);
+  const absM=Math.abs(mins)%60;
+  const sign=mins<0?'−':'';
+  const el=document.getElementById('gameTimeDisplay');
+  if(el) el.textContent=sign+absH+'時間'+absM+'分';
+}
+
+function adjustGameTime(delta){
+  const cur=state.gameTimeMinutes||0;
+  const next=cur+delta;
+  if(next<-600||next>600) return;
+  state.gameTimeMinutes=next;
+  save(state);
+  updateGameTimeDisplay();
+  renderGameTimeSettings();
+}
+
+function addGameTimeRecord(){
+  const labelEl=document.getElementById('gtLabel');
+  const signEl=document.getElementById('gtSign');
+  const hEl=document.getElementById('gtH');
+  const mEl=document.getElementById('gtM');
+  if(!labelEl||!labelEl.value.trim()){showBoom('内容を入力してね');return;}
+  const hours=parseInt(hEl?hEl.value:0)||0;
+  const mins=parseInt(mEl?mEl.value:0)||0;
+  const delta=(hours*60+mins)*(parseInt(signEl?signEl.value:1)||1);
+  if(delta===0){showBoom('時間を入力してね');return;}
+  const next=(state.gameTimeMinutes||0)+delta;
+  if(next<-600||next>600){showBoom('範囲外です（±10時間まで）');return;}
+  const d=new Date();
+  const jst=new Date(d.getTime()+9*60*60*1000);
+  const dateStr=(jst.getMonth()+1)+'/'+(jst.getDate());
+  state.gameTimeLog.push({date:dateStr,label:labelEl.value.trim(),delta});
+  state.gameTimeMinutes=next;
+  save(state);
+  updateGameTimeDisplay();
+  renderGameTimeSettings();
+  showBoom('記録しました ✓');
+}
+
+function deleteGameTimeRecord(idx){
+  if(!state.gameTimeLog) return;
+  state.gameTimeLog.splice(idx,1);
+  save(state);
+  renderGameTimeSettings();
+}
+
+function toggleGameTimeVisible(){
+  state.gameTimeVisible=(state.gameTimeVisible===false)?true:false;
+  save(state);
+  updateGameTimeDisplay();
+  renderGameTimeSettings();
+}
+
+function gameTimeBtnSt(type){
+  if(type==='minus') return "background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.35);color:var(--fire);border-radius:8px;padding:9px 0;cursor:pointer;font-size:13px;font-weight:700;font-family:'M PLUS Rounded 1c',sans-serif;flex:1";
+  return "background:rgba(0,180,255,.12);border:1px solid rgba(0,180,255,.35);color:var(--blue);border-radius:8px;padding:9px 0;cursor:pointer;font-size:13px;font-weight:700;font-family:'M PLUS Rounded 1c',sans-serif;flex:1";
+}
+
+function gameTimeDeltaStr(delta){
+  const dH=Math.floor(Math.abs(delta)/60);
+  const dM=Math.abs(delta)%60;
+  let s=delta>=0?'＋':'−';
+  if(dH>0&&dM>0) s+=dH+'時間'+dM+'分';
+  else if(dH>0)  s+=dH+'時間';
+  else           s+=dM+'分';
+  return s;
+}
+
+function renderGameTimeSettings(){
+  const el=document.getElementById('gameTimeSettings');
+  if(!el) return;
+  const mins=state.gameTimeMinutes||0;
+  const absH=Math.floor(Math.abs(mins)/60);
+  const absM=Math.abs(mins)%60;
+  const sign=mins<0?'−':'';
+  const dispStr=sign+absH+'時間'+absM+'分';
+  const visLabel=(state.gameTimeVisible===false)?'👁 ゲーム時間を表示する':'🙈 ゲーム時間を非表示にする';
+
+  const log=state.gameTimeLog||[];
+  let logHtml='';
+  if(log.length===0){
+    logHtml='<div style="font-size:13px;color:var(--muted);padding:6px 0">まだ記録がありません</div>';
+  } else {
+    [...log].reverse().forEach((entry,ri)=>{
+      const idx=log.length-1-ri;
+      const ds=gameTimeDeltaStr(entry.delta);
+      const col=entry.delta>=0?'var(--blue)':'var(--fire)';
+      logHtml+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:4px;font-size:13px">
+        <div>
+          <span style="color:var(--muted);font-size:11px;margin-right:8px">${entry.date}</span>
+          <span style="font-weight:700">${entry.label}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:16px;color:${col}">${ds}</span>
+          <button onclick="deleteGameTimeRecord(${idx})" style="background:rgba(255,77,0,.1);border:1px solid rgba(255,77,0,.25);color:#ff6644;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;font-weight:700">✕</button>
+        </div>
+      </div>`;
+    });
+  }
+
+  el.innerHTML=`
+    <div style="background:rgba(0,180,255,.05);border:1px solid rgba(0,180,255,.2);border-radius:12px;padding:12px;margin-bottom:8px">
+      <div style="text-align:center;font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:26px;color:var(--blue);margin-bottom:12px;text-shadow:0 0 12px rgba(0,180,255,.4)">${dispStr}</div>
+      <div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:8px">−10時間〜＋10時間（分刻みで変更）</div>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <button onclick="adjustGameTime(-60)" style="${gameTimeBtnSt('minus')}">−1時間</button>
+        <button onclick="adjustGameTime(-1)"  style="${gameTimeBtnSt('minus')}">−1分</button>
+        <button onclick="adjustGameTime(1)"   style="${gameTimeBtnSt('plus')}">＋1分</button>
+        <button onclick="adjustGameTime(60)"  style="${gameTimeBtnSt('plus')}">＋1時間</button>
+      </div>
+      <button onclick="toggleGameTimeVisible()" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:8px;padding:9px;font-weight:700;cursor:pointer;font-family:'M PLUS Rounded 1c',sans-serif;margin-top:4px">${visLabel}</button>
+    </div>
+    <div style="background:rgba(255,215,0,.04);border:1px solid rgba(255,215,0,.15);border-radius:12px;padding:12px;margin-bottom:8px">
+      <div style="font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;font-weight:700">📝 変更を記録する</div>
+      <input type="text" id="gtLabel" placeholder="内容（例：ポイント交換・こたくんの家）" style="${inputSt()};width:100%;font-size:13px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+        <select id="gtSign" style="${inputSt()};width:56px;font-size:16px;font-weight:900;text-align:center">
+          <option value="1">＋</option>
+          <option value="-1">−</option>
+        </select>
+        <input type="number" id="gtH" min="0" max="10" value="0" style="${inputSt()};width:52px;text-align:center;font-size:16px;font-weight:900;color:var(--blue)">
+        <span style="font-size:12px;color:var(--muted)">時間</span>
+        <input type="number" id="gtM" min="0" max="59" value="0" style="${inputSt()};width:52px;text-align:center;font-size:16px;font-weight:900;color:var(--blue)">
+        <span style="font-size:12px;color:var(--muted)">分</span>
+      </div>
+      <button onclick="addGameTimeRecord()" style="width:100%;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.35);color:var(--gold);border-radius:8px;padding:9px;font-weight:700;cursor:pointer;font-family:'M PLUS Rounded 1c',sans-serif">📝 記録して適用</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase">📋 変更履歴</div>
+    ${logHtml}`;
+}
+
+// ── INIT ──
+render();
+
+/* =====================================================
+   ここからQUEST2追加分（2D ATBバトル＋サウンド）
+   ===================================================== */
+if(!state.inv)     state.inv={};
+if(!state.granted) state.granted={};
+if(state.muted===undefined) state.muted=false;
+
+// 今日のクエスト達成率＝ナオとライの絆（100%で合体技ダブル・ライト解放）
+function bondPct(){
+  const ts=getTasks(); if(!ts.length) return 0;
+  const done=state.history[today()]||[];
+  const n=done.filter(id=>ts.some(t=>t.id===id)).length;
+  return Math.min(100, Math.round(n/ts.length*100));
+}
+
+/* =====================================================
+   2D ATBバトル（FF6風）
+   - ATBゲージが溜まったらコマンド選択
+   - レベル・技・アイテムは累積ポイントと連動
+   ===================================================== */
+// レベル：累積ポイントから自動計算（クエストを続けるほど強くなる）
+function heroLv(){ return Math.max(1, Math.min(50, 1+Math.floor(Math.sqrt(state.total/25)))); }
+
+// 技・魔法（unlockPt の累積ポイントに達すると習得）
+const SKILLS={
+  nao:[
+    {id:'renzoku', name:'れんぞく斬り',   mp:4,  unlockPt:0,    pow:1.5, type:'phys', desc:'すばやい二連撃'},
+    {id:'ichiban', name:'一番斬り',       mp:5,  unlockPt:320,  pow:1.9, type:'phys', desc:'動き出した者に力が宿る一撃'},
+    {id:'seiretsu',name:'整列斬り',       mp:7,  unlockPt:800,  pow:2.2, type:'phys', desc:'絡まった敵を一つずつ切り離す'},
+    {id:'tashikame',name:'確かめの一閃',  mp:9,  unlockPt:1400, pow:2.5, type:'phys', desc:'確かめた分だけ鋭くなる一閃'},
+    {id:'makubiki',name:'幕引き斬り',     mp:11, unlockPt:2110, pow:2.8, type:'phys', desc:'終わりを自分で決める斬撃'},
+    {id:'massugu', name:'まっすぐ斬り',   mp:12, unlockPt:2980, pow:3.0, type:'phys', desc:'トゲのない、まっすぐな一太刀'},
+    {id:'mimamori',name:'見守りの構え',   mp:10, unlockPt:3890, pow:0,   type:'guardall', desc:'仲間全員を守る（次のダメージ半減）'},
+    {id:'sankoku', name:'三刻連斬',       mp:16, unlockPt:4890, pow:3.6, type:'phys', desc:'朝・昼・夜の三連撃'},
+    {id:'imanoken',name:'今の剣',         mp:20, unlockPt:6400, pow:4.2, type:'phys', desc:'「今」にすべてを込めた一撃'},
+  ],
+  rai:[
+    {id:'honoo',   name:'炎の矢',         mp:5,  unlockPt:0,    pow:1.7, type:'mag',  desc:'第2シーズンで覚えた炎の矢'},
+    {id:'tokitsuge',name:'時告げの光',    mp:6,  unlockPt:320,  pow:2.0, type:'mag',  desc:'眠りの霧を切り裂く光'},
+    {id:'kikan',   name:'帰還の魔法',     mp:7,  unlockPt:800,  pow:0,   type:'heal', desc:'いちばん弱った仲間のHPを回復'},
+    {id:'zenya',   name:'前夜の灯',       mp:9,  unlockPt:1400, pow:2.4, type:'mag',  desc:'敵の目をくらませる灯り'},
+    {id:'shumaku', name:'終幕の鐘',       mp:11, unlockPt:2110, pow:2.7, type:'mag',  desc:'終わりを告げる鐘の音'},
+    {id:'kodama',  name:'こだま返し',     mp:12, unlockPt:2980, pow:2.9, type:'mag',  desc:'敵のトゲを跳ね返す'},
+    {id:'michibiki',name:'導きの星',      mp:14, unlockPt:3890, pow:0,   type:'healall', desc:'仲間全員のHPを回復'},
+    {id:'tokiwatari',name:'時渡りの風',   mp:15, unlockPt:4890, pow:0,   type:'haste', desc:'仲間全員のATBを一気にためる'},
+    {id:'imanohikari',name:'今の光',      mp:20, unlockPt:6400, pow:4.0, type:'mag',  desc:'「今」を照らす最強の光'},
+  ],
+  shin:[
+    {id:'minarai', name:'みならい斬り',   mp:3,  unlockPt:0,    pow:1.4, type:'phys', desc:'一生けんめいの一太刀'},
+    {id:'ketsudan',name:'決断の矢',       mp:10, unlockPt:3800, pow:3.0, type:'phys', desc:'迷いを射抜く光の矢'},
+  ],
+};
+// 仲間モンスターは、それぞれ固有のわざを1つ持つ
+function getSkills(h){
+  if(h.key==='mon') return [{id:'monskill', name:h.name+'のちから', mp:6, unlockPt:0, pow:2.2, type:'mag', desc:h.attr||''}];
+  return SKILLS[h.key]||[];
+}
+
+// アイテム：累積ポイントに応じて自動支給
+const ITEM_DEFS=[
+  {id:'potion', name:'ポーション', every:100,  desc:'HPを50%回復'},
+  {id:'ether',  name:'エーテル',   every:300,  desc:'MPを50%回復'},
+  {id:'elixir', name:'エリクサー', every:1000, desc:'HPとMPを全回復'},
+];
+function grantItems(){
+  if(!state.inv) state.inv={};
+  if(!state.granted) state.granted={};
+  const got=[];
+  ITEM_DEFS.forEach(d=>{
+    const due=Math.floor(state.total/d.every);
+    const had=state.granted[d.id]||0;
+    if(due>had){
+      state.inv[d.id]=(state.inv[d.id]||0)+(due-had);
+      got.push(`${d.name}×${due-had}`);
+      state.granted[d.id]=due;
+    }
+  });
+  if(got.length) save(state);
+  return got;
+}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* =====================================================
+   サウンド（Web Audio：ファイル不要のチップチューン）
+   ===================================================== */
+const AU={ctx:null, bgmName:null, bgmTimer:null, step:0};
+function aReady(){ return AU.ctx && !state.muted; }
+function aInit(){
+  if(!AU.ctx){
+    try{ AU.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+  }
+  if(AU.ctx.state==='suspended') AU.ctx.resume();
+  if(!AU.bgmName) playBgm(currentTab==='battle'?'battle':'home');
+}
+document.addEventListener('pointerdown', aInit);
+
+// 単音（type=波形, slideTo=音程スライド）
+function tone(f, start, dur, type, vol, slideTo){
+  if(!aReady()) return;
+  const c=AU.ctx, o=c.createOscillator(), g=c.createGain(), t0=c.currentTime+start;
+  o.type=type||'square';
+  o.frequency.setValueAtTime(f, t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo), t0+dur);
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol??.12, t0+.01);
+  g.gain.exponentialRampToValueAtTime(.001, t0+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+dur+.05);
+}
+// ノイズ（打撃音・ハイハット用）
+function noiseHit(start, dur, vol, cutoff){
+  if(!aReady()) return;
+  const c=AU.ctx, t0=c.currentTime+start;
+  const buf=c.createBuffer(1, Math.max(1,c.sampleRate*dur), c.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  const n=c.createBufferSource(); n.buffer=buf;
+  const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=cutoff||1000;
+  const g=c.createGain();
+  g.gain.setValueAtTime(vol??.15, t0);
+  g.gain.exponentialRampToValueAtTime(.001, t0+dur);
+  n.connect(f); f.connect(g); g.connect(c.destination);
+  n.start(t0);
+}
+// 効果音いろいろ
+const SFX={
+  attack(){ noiseHit(0,.12,.18,2500); tone(180,.05,.12,'square',.15,60); },
+  hit(){ noiseHit(0,.18,.2,600); tone(110,0,.18,'sawtooth',.14,50); },
+  heal(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.2,'sine',.11)); },
+  ready(){ tone(880,0,.08,'square',.06); tone(1320,.08,.1,'square',.06); },
+  cutin(){ tone(220,0,.4,'sawtooth',.11,880); noiseHit(.05,.3,.07,1200); },
+  limit(){ tone(110,0,.5,'sawtooth',.15,440); tone(220,.2,.5,'square',.11,880); noiseHit(.3,.4,.11,3000); },
+  item(){ tone(988,0,.07,'square',.1); tone(1319,.07,.15,'square',.1); },
+  tick(){ tone(660,0,.05,'square',.05); },
+  win(){
+    [[523,0],[523,.15],[523,.3],[659,.45],[784,.75],[659,1.0],[784,1.3]].forEach(([f,t])=>tone(f,t,.25,'square',.11));
+    [262,330,392].forEach(f=>tone(f,1.3,.7,'triangle',.07));
+  },
+  lose(){ [392,349,311,262].forEach((f,i)=>tone(f,i*.3,.35,'triangle',.1)); },
+};
+// BGM（ループ：battle=緊迫の戦闘曲 / home=穏やかな冒険曲）
+const BGM_SONGS={
+  battle:{bpm:160,
+    bass:[110,110,82.4,82.4,87.3,87.3,98,98],
+    lead:[440,523,659,587,523,587,659,784,440,523,659,880,784,659,587,523]},
+  home:{bpm:84,
+    bass:[130.8,98,110,98],
+    lead:[262,330,392,494,392,330,294,247,262,330,392,523,494,392,330,294]},
+};
+function playBgm(name){
+  if(AU.bgmTimer){ clearInterval(AU.bgmTimer); AU.bgmTimer=null; }
+  AU.bgmName=name; AU.step=0;
+  if(!name||!AU.ctx) return;
+  const song=BGM_SONGS[name];
+  const stepDur=60/song.bpm/2; // 8分音符
+  AU.bgmTimer=setInterval(()=>{
+    if(!aReady()) return;
+    const s=AU.step;
+    tone(song.bass[s%song.bass.length], 0, stepDur*.9, 'triangle', name==='battle'?.085:.055);
+    tone(song.lead[s%song.lead.length], 0, stepDur*.85, name==='battle'?'square':'sine', name==='battle'?.05:.045);
+    if(name==='battle'&&s%2===0) noiseHit(0,.03,.035,6000); // ハイハット
+    AU.step++;
+  }, stepDur*1000);
+}
+function toggleMute(){
+  state.muted=!state.muted; save(state);
+  document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';
+  if(state.muted) playBgm(null);
+  else { aInit(); playBgm(currentTab==='battle'?'battle':'home'); }
+}
+
+/* =====================================================
+   節ごとの出現モンスター＆章ごとの戦闘背景
+   ※QUEST2オリジナルの敵画像ができるまでは絵文字(emoji)で
+     代用表示。imgフィールドを追加すればそちらが優先される。
+     bgも同様：画像がなければ章カラー(color)のグラデーションを表示。
+   ===================================================== */
+const ENCOUNTERS=[
+  {minPt:0, name:'アトデン', emoji:'🐌', color:'#94a3b8', mul:0.9},
+  {minPt:240, name:'ネボケモヤット', emoji:'😪', color:'#94a3b8', mul:0.95},
+  {minPt:280, name:'ネムリ獅子', emoji:'🦁', color:'#94a3b8', mul:1.1},
+  {minPt:530, name:'チラカリン', emoji:'🧦', color:'#22c55e', mul:1.05},
+  {minPt:740, name:'チラカリ・ゴーレム', emoji:'📦', color:'#22c55e', mul:1.25},
+  {minPt:1060, name:'ポケットウカリン', emoji:'👛', color:'#06b6d4', mul:1.15},
+  {minPt:1250, name:'アセリモヤット', emoji:'😰', color:'#06b6d4', mul:1.2},
+  {minPt:1320, name:'ワスレ・ガラス', emoji:'🪶', color:'#06b6d4', mul:1.4},
+  {minPt:1700, name:'アトイッカイ', emoji:'☝️', color:'#8b5cf6', mul:1.3},
+  {minPt:1940, name:'チラミウカリン', emoji:'👀', color:'#8b5cf6', mul:1.35},
+  {minPt:2020, name:'ツギモ・ミセール', emoji:'🎭', color:'#8b5cf6', mul:1.55},
+  {minPt:2350, name:'イライラモヤット', emoji:'😤', color:'#ffd700', mul:1.45},
+  {minPt:2780, name:'キキナガシウカリン', emoji:'🙉', color:'#ffd700', mul:1.5},
+  {minPt:2880, name:'トゲコトバ蛇', emoji:'🐍', color:'#ffd700', mul:1.7},
+  {minPt:3380, name:'マタセン', emoji:'⏸️', color:'#f97316', mul:1.6},
+  {minPt:3690, name:'マヨイモヤット', emoji:'🔀', color:'#f97316', mul:1.65},
+  {minPt:3800, name:'マタセ影', emoji:'👤', color:'#f97316', mul:1.85},
+  {minPt:4230, name:'アトデンの大群', emoji:'🐌', color:'#38bdf8', mul:1.75},
+  {minPt:4460, name:'ギリギリウカリン', emoji:'⌛', color:'#38bdf8', mul:1.8},
+  {minPt:4580, name:'朝のツヅキ将軍', emoji:'🌅', color:'#38bdf8', mul:1.95},
+  {minPt:4700, name:'昼のチラカリ将軍', emoji:'🌤️', color:'#38bdf8', mul:2.0},
+  {minPt:4820, name:'夜のワスレ将軍', emoji:'🌃', color:'#38bdf8', mul:2.05},
+  {minPt:5050, name:'アトデ混成軍', emoji:'😈', color:'#cc44ff', mul:1.95},
+  {minPt:5500, name:'巨大アトデン', emoji:'🐌', color:'#cc44ff', mul:2.05},
+  {minPt:5700, name:'アトデ皇帝クロノ', emoji:'👑', color:'#cc44ff', mul:2.2},
+  {minPt:6150, name:'アトデ大魔時計', emoji:'🕰️', color:'#cc44ff', mul:2.45},
+];
+function currentEncounter(){ return [...ENCOUNTERS].reverse().find(e=>state.total>=e.minPt); }
+
+// リミット技（HP30%以下のピンチで1戦闘1回だけ使える）
+const LIMITS={
+  nao:{name:'イマ・スラッシュ',   desc:'ピンチの「今」を力に変える'},
+  rai:{name:'時もどしの祈り',     desc:'仲間全員を大回復し、光で攻撃'},
+  shin:{name:'けつだんの雨',       desc:'迷いを捨てた矢の雨'},
+};
+
+// ── バトル状態 ──
+let B=null, atbTimer=null;
+// いちばん最近仲間になったモンスターを4人目として参戦させる
+function latestAllyFighter(mk, lv){
+  const m=[...ALLY_MONSTERS].reverse().find(a=>state.total>=a.unlockPt);
+  if(!m) return null;
+  const f=mk('mon', m.name, m.emoji, m.hp+lv*8, 20+lv*2, Math.round(m.atk*.3)+lv*2, Math.round(m.atk*.3)+lv*2, m.spd);
+  f.attr=m.attr;
+  return f;
+}
+function initBattle(){
+  if(B && !B.over){ renderBattleAll(); return; } // 戦闘継続中はそのまま
+  const lv=heroLv();
+  const enc=currentEncounter();
+  const mk=(key,name,em,hp,mp,atk,mag,spd)=>({key,name,em,lv,hp,mhp:hp,mp,mmp:mp,atk,mag,spd,atb:0,alive:true,defend:false,limitUsed:false});
+  const fhp=Math.round((130+lv*22)*enc.mul);
+  B={
+    over:false, menuOpen:false, acting:false, turnHero:null, duoUsed:false,
+    heroes:[
+      mk('nao',state.heroName||'ナオ','🗡️', 80+lv*12, 20+lv*2, 10+lv*3, 6+lv*2, 30),
+      mk('rai','ライ','✨',  70+lv*10, 30+lv*4, 7+lv*2, 10+lv*3, 27),
+      mk('shin','シン','🏹', 70+lv*10, 15+lv*2, 8+lv*3, 5+lv*2, 32),
+      latestAllyFighter(mk, lv), // 4人目：いちばん最近仲間になったモンスター
+    ],
+    foe:{name:enc.name, hp:fhp, mhp:fhp, atk:Math.round((9+lv*2)*enc.mul), spd:24, atb:20, alive:true},
+  };
+  B.heroes[0].atb=40;
+  // 章に合わせて敵の見た目（画像 or 絵文字）と戦闘背景を切り替え
+  const foeSprEl=document.getElementById('foeSpr'), foeEmojiEl=document.getElementById('foeEmoji');
+  if(enc.img){
+    foeSprEl.src=enc.img; foeSprEl.style.display='block'; foeEmojiEl.style.display='none';
+  }else{
+    foeSprEl.style.display='none'; foeEmojiEl.textContent=enc.emoji||'❓'; foeEmojiEl.style.display='flex';
+  }
+  const bgEl=document.querySelector('.btl-bg');
+  if(enc.bg){ bgEl.style.backgroundImage=`url('${enc.bg}')`; }
+  else { bgEl.style.backgroundImage='none'; bgEl.style.background=`radial-gradient(ellipse at 50% 35%, ${enc.color||'#333'}55, #060a16 72%)`; }
+  document.getElementById('btlTitle').textContent=`⚔️ バトル：${enc.name}`;
+  const got=grantItems();
+  renderBattleAll();
+  bmsg(got.length?`📦 クエスト達成のごほうび：${got.join('、')} を手に入れた！`:`${enc.name} が行く手を阻んできた！`);
+  if(AU.ctx&&!state.muted&&AU.bgmName!=='battle') playBgm('battle');
+  if(!atbTimer){
+    let last=performance.now();
+    atbTimer=setInterval(()=>{
+      const now=performance.now(), dt=now-last; last=now;
+      battleTick(dt);
+    },50);
+  }
+}
+
+function battleTick(dt){
+  if(!B||B.over||B.menuOpen||B.acting) return;  // ウェイトモード：選択中は時間停止
+  B.heroes.forEach(h=>{ if(h&&h.alive&&B.turnHero!==h) h.atb=Math.min(100,h.atb+h.spd*dt*.0011); });
+  if(B.foe.alive) B.foe.atb=Math.min(100,B.foe.atb+B.foe.spd*dt*.0011);
+  if(!B.turnHero){
+    const ready=B.heroes.find(h=>h&&h.alive&&h.atb>=100);
+    if(ready){ B.turnHero=ready; openCmd(); return; }
+  }
+  if(B.foe.alive&&B.foe.atb>=100){ foeAct(); return; }
+  renderRows();
+}
+
+// ── 画面描画 ──
+function renderBattleAll(){
+  const wrap=document.getElementById('heroSprs');
+  wrap.innerHTML='';
+  const pos=[{r:'21%',t:'14%'},{r:'4%',t:'34%'},{r:'21%',t:'54%'},{r:'4%',t:'74%'}];
+  B.heroes.forEach((h,i)=>{
+    const el=document.createElement('div');
+    el.className='hero-spr'+(h?'':' empty');
+    el.id='hero'+i;
+    el.style.right=pos[i].r; el.style.top=pos[i].t;
+    el.innerHTML=h?`<div class="em">${h.em}</div><div class="nm">${h.name} Lv${h.lv}</div>`
+                  :`<div class="em" style="opacity:.35">❔</div><div class="nm">なかま募集中</div>`;
+    wrap.appendChild(el);
+  });
+  document.getElementById('foeSpr').style.opacity=B.foe.alive?1:0; document.getElementById('foeEmoji').style.opacity=B.foe.alive?1:0;
+  renderRows(); closeCmd();
+}
+function renderRows(){
+  const rows=document.getElementById('partyRows');
+  const fr=Math.max(0,B.foe.hp/B.foe.mhp*100);
+  let html=`<div class="prow"><span class="pn">👿 ${B.foe.name}</span><span></span><span></span>
+    <div class="atb"><i style="width:${fr}%;background:${fr<30?'#f87171':'#4ade80'}"></i></div></div>`;
+  B.heroes.forEach(h=>{
+    if(!h) return;
+    html+=`<div class="prow${h.alive?'':' dead'}">
+      <span class="pn">${h.em} ${h.name}</span>
+      <span class="hp">${Math.max(0,Math.ceil(h.hp))}</span>
+      <span class="mp">${Math.ceil(h.mp)}</span>
+      <div class="atb${h.atb>=100?' full':''}"><i style="width:${h.atb}%"></i></div>
+    </div>`;
+  });
+  rows.innerHTML=html;
+}
+function bmsg(t){document.getElementById('btlMsg').innerHTML=t;}
+
+// ── コマンドメニュー ──
+function openCmd(){
+  B.menuOpen=true;
+  SFX.ready();
+  const idx=B.heroes.indexOf(B.turnHero);
+  const el=document.getElementById('hero'+idx);
+  if(el) el.classList.add('active');
+  cmdMain();
+}
+function cmdMain(){
+  const h=B.turnHero;
+  // HP30%以下のピンチで、まだ使っていなければリミット技が解放
+  const limitReady=!!LIMITS[h.key]&&h.hp/h.mhp<=.3&&!h.limitUsed;
+  document.getElementById('cmdArea').innerHTML=`
+    <div style="font-size:13px;color:#ffd166;margin-top:8px;">▶ ${h.name} のターン！</div>
+    <div class="cmds">
+      <button class="cmd" onclick="doAttack()">⚔️ たたかう</button>
+      <button class="cmd" onclick="cmdSkills()">${h.key==='rai'?'🔮 まほう':h.key==='mon'?'✨ わざ':'💥 とくぎ'}</button>
+      <button class="cmd" onclick="cmdItems()">🎒 アイテム</button>
+      <button class="cmd" onclick="doDefend()">🛡️ ぼうぎょ</button>
+      ${limitReady?`<button class="cmd limit" onclick="useLimit()">⚡ リミット技：${LIMITS[h.key].name}</button>`:''}
+    </div>`;
+}
+async function useLimit(){
+  const h=B.turnHero, idx=B.heroes.indexOf(h);
+  B.menuOpen=false; B.acting=true; closeCmd();
+  h.limitUsed=true;
+  SFX.limit();
+  fxCutin('⚡ '+LIMITS[h.key].name+' ⚡','#ff9d5c');
+  await wait(900);
+  if(h.key==='nao'){
+    fxLunge(idx); await wait(220);
+    dealToFoe(h.atk*6, '⚡ イマ・スラッシュ！ ピンチの「今」が力に変わった！');
+  }else if(h.key==='shin'){
+    fxLunge(idx); await wait(220);
+    dealToFoe(h.atk*5.5, '⚡ けつだんの雨！ 迷いを捨てた矢が降りそそぐ！');
+  }else{
+    B.heroes.forEach(x=>{
+      if(x&&x.alive){
+        const amt=Math.round(x.mhp*.6);
+        x.hp=Math.min(x.mhp,x.hp+amt);
+        popDmg('hero'+B.heroes.indexOf(x),'+'+amt,'#4ade80');
+      }
+    });
+    SFX.heal();
+    await wait(400);
+    dealToFoe(h.mag*3, '✨ 時もどしの祈り！ 祈りの光が敵を貫いた！');
+  }
+  await wait(650);
+  B.acting=false; endTurn();
+}
+function cmdSkills(){
+  SFX.tick();
+  const h=B.turnHero;
+  const list=getSkills(h).filter(s=>state.total>=s.unlockPt);
+  const locked=getSkills(h).filter(s=>state.total<s.unlockPt);
+  let html='<div class="submenu">';
+  list.forEach(s=>{
+    const ok=h.mp>=s.mp;
+    html+=`<div class="subitem${ok?'':' dis'}" ${ok?`onclick="useSkill('${s.id}')"`:''}>
+      <span>${s.name}<small style="color:#8fa3c8;margin-left:8px">${s.desc}</small></span><span style="color:#9bb6ff">MP${s.mp}</span></div>`;
+  });
+  if(h.key==='nao'&&bondPct()===100&&!B.duoUsed&&B.heroes[1].alive){
+    html+=`<div class="subitem" style="border-color:#ffd166" onclick="useSkill('duo')">
+      <span>⏰イマ・ブレイク<small style="color:#8fa3c8;margin-left:8px">三人の合体技（今日のクエスト全部クリアで解放・1戦闘1回）</small></span><span style="color:#ffd166">絆MAX</span></div>`;
+  }
+  locked.forEach(s=>{
+    html+=`<div class="subitem dis"><span>❓ ？？？</span><span style="font-size:11px;color:#8fa3c8">累積${s.unlockPt}Pで習得</span></div>`;
+  });
+  html+=`<div class="subitem" onclick="cmdMain()"><span>↩ もどる</span><span></span></div></div>`;
+  document.getElementById('cmdArea').innerHTML=html;
+}
+function cmdItems(){
+  SFX.tick();
+  if(!state.inv) state.inv={};
+  let html='<div class="submenu">';
+  let any=false;
+  ITEM_DEFS.forEach(d=>{
+    const n=state.inv[d.id]||0;
+    if(n>0){ any=true;
+      html+=`<div class="subitem" onclick="useItem('${d.id}')"><span>${d.name}<small style="color:#8fa3c8;margin-left:8px">${d.desc}</small></span><span>×${n}</span></div>`;
+    }
+  });
+  if(!any) html+='<div class="subitem dis"><span>アイテムなし（クエストでポイントを貯めると自動でもらえる）</span><span></span></div>';
+  html+=`<div class="subitem" onclick="cmdMain()"><span>↩ もどる</span><span></span></div></div>`;
+  document.getElementById('cmdArea').innerHTML=html;
+}
+function closeCmd(){
+  document.getElementById('cmdArea').innerHTML='';
+  document.querySelectorAll('.hero-spr').forEach(e=>e.classList.remove('active'));
+}
+function endTurn(){
+  if(B.turnHero) B.turnHero.atb=0;
+  B.turnHero=null; B.menuOpen=false; closeCmd(); renderRows();
+  checkEnd();
+}
+
+// ── 演出ヘルパー ──
+function popDmg(targetId, text, color){
+  const scr=document.getElementById('btlScreen');
+  let t=document.getElementById(targetId);
+  if(targetId==='foeSpr'&&t&&t.style.display==='none') t=document.getElementById('foeEmoji');
+  if(!t) return;
+  const d=document.createElement('div');
+  d.className='dmg'; d.textContent=text; d.style.color=color||'#fff';
+  const r=t.getBoundingClientRect(), sr=scr.getBoundingClientRect();
+  d.style.left=(r.left-sr.left+r.width*.3+Math.random()*20)+'px';
+  d.style.top=(r.top-sr.top)+'px';
+  scr.appendChild(d);
+  setTimeout(()=>d.remove(),950);
+}
+function fxShake(){const s=document.getElementById('btlScreen');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');}
+function fxFlashFoe(){
+  ['foeSpr','foeEmoji'].forEach(id=>{const f=document.getElementById(id);f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');});
+}
+function fxLunge(idx){const e=document.getElementById('hero'+idx);if(!e)return;e.classList.add('atk-fwd');setTimeout(()=>e.classList.remove('atk-fwd'),300);}
+function fxCutin(text,color){
+  const scr=document.getElementById('btlScreen');
+  SFX.cutin();
+  const c=document.createElement('div'); c.className='cutin'; c.textContent=text;
+  if(color) c.style.color=color;
+  scr.appendChild(c); setTimeout(()=>c.remove(),1100);
+}
+function critChance(){ return Math.min(.25,calcStreak()*.02); }
+
+// ── プレイヤーの行動 ──
+function dealToFoe(base,label){
+  let dmg=Math.round(base*(0.9+Math.random()*.2));
+  const crit=Math.random()<critChance();
+  if(crit) dmg=Math.round(dmg*1.8);
+  B.foe.hp-=dmg;
+  SFX.attack();
+  fxFlashFoe(); fxShake();
+  popDmg('foeSpr',dmg,(crit?'#ffd166':'#fff'));
+  bmsg(`${label} ${B.foe.name}に <b style="color:#ffd166">${dmg}</b> ダメージ！${crit?` <b style="color:#ffd166">クリティカル！（れんぞく${calcStreak()}日ボーナス）</b>`:''}`);
+}
+async function doAttack(){
+  const h=B.turnHero, idx=B.heroes.indexOf(h);
+  B.menuOpen=false; B.acting=true; closeCmd();
+  fxLunge(idx);
+  await wait(250);
+  dealToFoe(h.atk*2.2, `⚔️ ${h.name}のこうげき！`);
+  await wait(650);
+  B.acting=false; endTurn();
+}
+async function useSkill(id){
+  const h=B.turnHero, idx=B.heroes.indexOf(h);
+  B.menuOpen=false; B.acting=true; closeCmd();
+  if(id==='duo'){
+    B.duoUsed=true;
+    fxCutin('⏰ イマ・ブレイク ⏰','#ffd166');
+    await wait(800);
+    fxLunge(0); fxLunge(1); fxLunge(2);
+    await wait(250);
+    const sh=B.heroes[2]&&B.heroes[2].alive?B.heroes[2].atk:0;
+    dealToFoe((B.heroes[0].atk+B.heroes[1].mag+sh)*3.0, '⏰「今、やる！」三人の力が一つに重なった！');
+    await wait(650);
+    B.acting=false; endTurn(); return;
+  }
+  const s=getSkills(h).find(x=>x.id===id);
+  h.mp-=s.mp;
+  fxCutin(s.name, h.key==='rai'?'#7fd8ff':h.key==='mon'?'#a7f3d0':'#ff9d5c');
+  await wait(700);
+  const alive=B.heroes.filter(x=>x&&x.alive);
+  if(s.type==='guardall'){
+    alive.forEach(x=>x.defend=true);
+    bmsg(`🛡️ ${s.name}！ 仲間全員が守りの姿勢をとった（次のダメージ半減）`);
+  }else if(s.type==='healall'){
+    alive.forEach(x=>{
+      const amt=Math.round(x.mhp*.3+h.mag);
+      x.hp=Math.min(x.mhp,x.hp+amt);
+      popDmg('hero'+B.heroes.indexOf(x),'+'+amt,'#4ade80');
+    });
+    SFX.heal();
+    bmsg(`🌟 ${s.name}！ 仲間全員のHPが回復した！`);
+  }else if(s.type==='haste'){
+    alive.forEach(x=>{ if(x!==h) x.atb=Math.min(100,x.atb+60); });
+    SFX.heal();
+    bmsg(`🌬️ ${s.name}！ 仲間たちの時間が一気に進んだ！`);
+  }else if(s.type==='heal'){
+    const target=B.heroes.filter(x=>x&&x.alive).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];
+    const amt=Math.round(target.mhp*.4+h.mag*2);
+    target.hp=Math.min(target.mhp,target.hp+amt);
+    SFX.heal();
+    popDmg('hero'+B.heroes.indexOf(target),'+'+amt,'#4ade80');
+    bmsg(`💚 ${s.name}！ ${target.name}のHPが ${amt} 回復した！`);
+  }else{
+    fxLunge(idx); await wait(200);
+    dealToFoe((s.type==='phys'?h.atk:h.mag)*2.2*s.pow, `${h.key==='rai'?'🔮':'💥'} ${s.name}！`);
+  }
+  await wait(650);
+  B.acting=false; endTurn();
+}
+async function useItem(id){
+  B.menuOpen=false; B.acting=true; closeCmd();
+  state.inv[id]--; save(state);
+  SFX.item();
+  if(id==='potion'){
+    const t=B.heroes.filter(x=>x&&x.alive).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];
+    const amt=Math.round(t.mhp*.5);
+    t.hp=Math.min(t.mhp,t.hp+amt);
+    popDmg('hero'+B.heroes.indexOf(t),'+'+amt,'#4ade80');
+    bmsg(`🧪 ポーション！ ${t.name}のHPが ${amt} 回復！`);
+  }else if(id==='ether'){
+    const t=B.heroes.filter(x=>x&&x.alive).sort((a,b)=>a.mp/a.mmp-b.mp/b.mmp)[0];
+    const amt=Math.round(t.mmp*.5);
+    t.mp=Math.min(t.mmp,t.mp+amt);
+    popDmg('hero'+B.heroes.indexOf(t),'+'+amt+'MP','#9bb6ff');
+    bmsg(`💙 エーテル！ ${t.name}のMPが ${amt} 回復！`);
+  }else if(id==='elixir'){
+    const t=B.heroes.filter(x=>x&&x.alive).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];
+    t.hp=t.mhp; t.mp=t.mmp;
+    popDmg('hero'+B.heroes.indexOf(t),'全回復!','#ffd166');
+    bmsg(`✨ エリクサー！ ${t.name}が完全回復した！`);
+  }
+  await wait(700);
+  B.acting=false; endTurn();
+}
+async function doDefend(){
+  const h=B.turnHero;
+  B.menuOpen=false; B.acting=true; closeCmd();
+  h.defend=true;
+  bmsg(`🛡️ ${h.name}は身を守っている（次のダメージ半減）`);
+  await wait(450);
+  B.acting=false; endTurn();
+}
+
+// ── 敵の行動 ──
+async function foeAct(){
+  B.acting=true; B.foe.atb=0;
+  const targets=B.heroes.filter(h=>h&&h.alive);
+  if(!targets.length){ B.acting=false; return; }
+  const t=targets[Math.floor(Math.random()*targets.length)];
+  const idx=B.heroes.indexOf(t);
+  const f=document.getElementById('foeSpr'), fe=document.getElementById('foeEmoji');
+  f.classList.add('foe-fwd'); fe.classList.add('foe-fwd');
+  await wait(280);
+  let dmg=Math.round(B.foe.atk*2*(0.9+Math.random()*.2));
+  if(t.defend){ dmg=Math.round(dmg/2); t.defend=false; }
+  t.hp-=dmg;
+  if(t.hp<=0){ t.hp=0; t.alive=false; }
+  SFX.hit();
+  fxShake();
+  popDmg('hero'+idx,dmg,'#f87171');
+  bmsg(`👿 ${B.foe.name}の攻撃！ ${t.name}に ${dmg} ダメージ${t.alive?'！':'…！ '+t.name+'は倒れた！'}`);
+  f.classList.remove('foe-fwd'); fe.classList.remove('foe-fwd');
+  await wait(550);
+  B.acting=false;
+  renderRows(); checkEnd();
+}
+
+// ── 勝敗判定 ──
+function checkEnd(){
+  if(B.over) return;
+  if(B.foe.hp<=0){
+    B.over=true; B.foe.alive=false;
+    playBgm(null); SFX.win();
+    document.getElementById('foeSpr').style.opacity=0; document.getElementById('foeEmoji').style.opacity=0;
+    fxCutin('🎉 WIN！','#ffd166');
+    let drop='';
+    if(Math.random()<.4){ state.inv.potion=(state.inv.potion||0)+1; save(state); drop=' ポーションを落とした！'; }
+    bmsg(`🎉 <b style="color:#a7f3d0">勝利！</b> 闇の霧が晴れていく…。${drop}`);
+    document.getElementById('cmdArea').innerHTML='<div class="cmds"><button class="cmd" onclick="B=null;initBattle()">🔁 もう一度たたかう</button></div>';
+    return;
+  }
+  if(!B.heroes.some(h=>h&&h.alive)){
+    B.over=true;
+    playBgm(null); SFX.lose();
+    bmsg('💔 全員倒れた…。でも明日もクエストを続ければ、もっと強くなれる！');
+    document.getElementById('cmdArea').innerHTML='<div class="cmds"><button class="cmd" onclick="B=null;initBattle()">🔁 再挑戦する</button></div>';
+  }
+}
+
+
+// ミュートボタンの初期表示
+document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+
+</script>
+</body>
+</html>
