@@ -472,7 +472,12 @@ const TASKS_DEFAULT = [
   { id:'piano',       label:'ピアノ練習',           icon:'🎹', pts:5,  time:'夕食後' },
   { id:'bath',        label:'お風呂',                icon:'🛁', pts:5,  time:'夜' },
   { id:'teeth',       label:'夜のはみがき',          icon:'🦷', pts:5,  time:'夜' },
-  { id:'duolingo',    label:'デュオリンゴ',         icon:'🦉', pts:10, time:'夜' },
+  { id:'duolingo',    label:'デュオリンゴ',         icon:'🦉', pts:5,  time:'夜' },
+  { id:'otetsudai',   label:'お手伝い、沙幸の世話',  icon:'⭐', pts:10, time:'いつでも' },
+  { id:'benkyo',      label:'勉強',                  icon:'⭐', pts:20, time:'いつでも' },
+  { id:'bonus1',      label:'ボーナス',              icon:'⭐', pts:80, time:'いつでも' },
+  { id:'bonus2',      label:'ボーナス',              icon:'⭐', pts:80, time:'いつでも' },
+  { id:'bonus3',      label:'ボーナス',              icon:'⭐', pts:80, time:'いつでも' },
 ];
 
 const REWARDS_DEFAULT = [
@@ -716,6 +721,9 @@ if(!state.gameTimeLog)    state.gameTimeLog    = [];
   }
 })();
 
+// タスクの初期設定を更新（2026-12-08：QUEST2で親が調整した内容に合わせた）。1回だけ入れ替える
+if((state.tasksVer||0)<2){ state.tasks=TASKS_DEFAULT.map(t=>({...t})); state.tasksVer=2; save(state); }
+
 // 新しいタスクを自動追加（古いlocalStorageでもポイントは残す）
 setTimeout(()=>{ if(typeof settleStreak==='function'){ settleStreak(); render(); } },0);
 const existingTaskIds = state.tasks.map(t => t.id);
@@ -802,7 +810,7 @@ function awardFreeze(){
    - 日付から決まるので、何度開いても同じ日は同じタスク
    ===================================================== */
 function dailyQuestTask(){
-  const cands=getTasks().filter(t=>t.id!=='wake_up' && !/起き/.test(t.label));
+  const cands=getTasks().filter(t=>t.id!=='wake_up' && !/起き/.test(t.label) && !/ボーナス/.test(t.label));
   if(!cands.length) return null;
   const k=today(); let h=0;
   for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
