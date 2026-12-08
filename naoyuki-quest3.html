@@ -266,6 +266,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .gear-icons{flex:1;display:flex;gap:4px;justify-content:center;font-size:20px;color:rgba(255,255,255,.15);}
 .gear-icons .on{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.7);}
 .gear-num{font-size:13px;font-weight:900;color:#ffd166;}
+.hero-spr .hero-img{width:78%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px;}
 </style>
 </head>
 <body>
@@ -460,7 +461,16 @@ const REWARDS_DEFAULT = [
   { id:'r4', label:'外食で何食べるか決めていい', icon:'🍣', cost:1000 },
 ];
 
-const STAGE_IMAGES = {}; // 章の扉絵ができたら追加（例 1:'images/q3cha1.png'）
+const STAGE_IMAGES = {
+  1: 'images/quest3/q3cha1.webp',
+  2: 'images/quest3/q3cha2.webp',
+  3: 'images/quest3/q3cha3.webp',
+  4: 'images/quest3/q3cha4.webp',
+  5: 'images/quest3/q3cha5.webp',
+  6: 'images/quest3/q3cha6.webp',
+  7: 'images/quest3/q3cha7.webp',
+  8: 'images/quest3/q3cha8.webp',
+};
 
 const STAGES = [
   { stage:1, name:'トケイ島', min:0, max:399, color:'#94a3b8' },
@@ -485,21 +495,21 @@ const ALLY_MONSTERS = [
   { id:'miharin', name:'ミハリン', img:'images/quest3/miharin.webp', attr:'🦅 見張り', emoji:'🦅', unlockPt:2270, h:'35cm', w:'1.5kg', hp:36, atk:32, def:20, spd:40, desc:'高い木の上から道を見渡す見張り鳥。仲間に見えていない危険を、いち早く教えてくれる。' },
   { id:'kodama', name:'コダマ', img:'images/quest3/kodama.webp', attr:'🔊 こだま', emoji:'🔊', unlockPt:2690, h:'不定(声の存在)', w:'—', hp:38, atk:26, def:30, spd:30, desc:'言葉を映すこだまの精霊。トゲのある言葉はトゲに、まっすぐな言葉はまっすぐに返す。' },
   { id:'shirube', name:'シルベ', img:'images/quest3/sirube.webp', attr:'🪨 道しるべ', emoji:'🪨', unlockPt:3280, h:'1m', w:'120kg', hp:48, atk:24, def:42, spd:14, desc:'苔むした道しるべの石の精。方角は指すが、どの道を選ぶかは本人に決めさせる。' },
-  { id:'harisu', name:'ハリス', attr:'🦊 羅針', emoji:'🦊', unlockPt:3580, h:'70cm', w:'6kg', hp:44, atk:36, def:26, spd:40, desc:'しっぽにコンパスの針を持つ狐。北は針が教えてくれるが、行き先を決めるのは心だと知っている。' },
-  { id:'hikage', name:'ヒカゲ', attr:'☀️ 日時計', emoji:'☀️', unlockPt:4010, h:'25cm', w:'0.5kg', hp:48, atk:32, def:36, spd:30, desc:'日時計の上に座る小さな精。影の長さで「今が何時か」を言い当てる。' },
-  { id:'hibiki', name:'ヒビキ', attr:'🐉 鐘竜', emoji:'🐉', unlockPt:4340, h:'5m', w:'400kg', hp:58, atk:46, def:40, spd:36, desc:'首に大きな鐘を下げた竜。その鐘は「始まり」の合図。皇帝に声を奪われていた。' },
-  { id:'asuno', name:'アスノ', attr:'🌟 明日', emoji:'🌟', unlockPt:5350, h:'1.4m', w:'—', hp:56, atk:44, def:40, spd:42, desc:'明日のナオの姿をした光の少年。今日のナオが動いた分だけ、強くなれる。' },
-  { id:'imadora', name:'イマドラ', attr:'🐲 時竜', emoji:'🐲', unlockPt:5900, h:'10m', w:'600kg', hp:72, atk:58, def:50, spd:48, desc:'大時計の文字盤から現れた金色の時の竜。仲間たちが動かしてきた時間が、その目を覚まさせた。' },
+  { id:'harisu', name:'ハリス', img:'images/quest3/harisu.webp', attr:'🦊 羅針', emoji:'🦊', unlockPt:3580, h:'70cm', w:'6kg', hp:44, atk:36, def:26, spd:40, desc:'しっぽにコンパスの針を持つ狐。北は針が教えてくれるが、行き先を決めるのは心だと知っている。' },
+  { id:'hikage', name:'ヒカゲ', img:'images/quest3/hikage.webp', attr:'☀️ 日時計', emoji:'☀️', unlockPt:4010, h:'25cm', w:'0.5kg', hp:48, atk:32, def:36, spd:30, desc:'日時計の上に座る小さな精。影の長さで「今が何時か」を言い当てる。' },
+  { id:'hibiki', name:'ヒビキ', img:'images/quest3/hibiki.webp', attr:'🐉 鐘竜', emoji:'🐉', unlockPt:4340, h:'5m', w:'400kg', hp:58, atk:46, def:40, spd:36, desc:'首に大きな鐘を下げた竜。その鐘は「始まり」の合図。皇帝に声を奪われていた。' },
+  { id:'asuno', name:'アスノ', img:'images/quest3/asuno.webp', attr:'🌟 明日', emoji:'🌟', unlockPt:5350, h:'1.4m', w:'—', hp:56, atk:44, def:40, spd:42, desc:'明日のナオの姿をした光の少年。今日のナオが動いた分だけ、強くなれる。' },
+  { id:'imadora', name:'イマドラ', img:'images/quest3/imadora.webp', attr:'🐲 時竜', emoji:'🐲', unlockPt:5900, h:'10m', w:'600kg', hp:72, atk:58, def:50, spd:48, desc:'大時計の文字盤から現れた金色の時の竜。仲間たちが動かしてきた時間が、その目を覚まさせた。' },
 ];
 
 const BOSS_MONSTERS = [
-  { id:'atoden', name:'アトデン', attr:'🐌 アトデ系', emoji:'🐌', unlockPt:120, h:'30cm', w:'1kg', hp:20, atk:16, def:12, spd:8, desc:'ぬめぬめしたナメクジのような魔物。触れられると「あとでいいや」という気分になって、力が抜けていく。' },
-  { id:'nebokemoyatto', name:'ネボケモヤット', attr:'😪 モヤット系', emoji:'😪', unlockPt:240, h:'不定', w:'不定', hp:22, atk:18, def:10, spd:14, desc:'ねぼけ顔の霧の魔物。群れで押し寄せて、頭をぼんやりさせる。' },
-  { id:'nemurijishi', name:'ネムリ獅子', attr:'🦁 第1章ボス', emoji:'🦁', unlockPt:280, h:'4m', w:'900kg', hp:48, atk:40, def:32, spd:18, desc:'島の広場で眠り続ける巨大な獅子。「やる気が出てから動けばいい」と、あくびの風で人を眠らせる。' },
-  { id:'chirakarin', name:'チラカリン', attr:'🧦 ウカリン系', emoji:'🧦', unlockPt:530, h:'20cm', w:'0.5kg', hp:24, atk:22, def:14, spd:30, desc:'散らばった物の陰に隠れて、足元をすくって転ばせる、ずるがしこい魔物。' },
-  { id:'chirakarigolem', name:'チラカリ・ゴーレム', attr:'📦 第2章ボス', emoji:'📦', unlockPt:740, h:'3.5m', w:'1t', hp:60, atk:44, def:48, spd:14, desc:'帰り道をなくした物たちが寄り集まってできた巨人。出しっぱなしの物を次々に投げつけてくる。' },
-  { id:'pocketukarin', name:'ポケットウカリン', attr:'👛 ウカリン系', emoji:'👛', unlockPt:1060, h:'15cm', w:'0.3kg', hp:28, atk:24, def:16, spd:34, desc:'ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物。' },
-  { id:'aserimoyatto', name:'アセリモヤット', attr:'😰 モヤット系', emoji:'😰', unlockPt:1250, h:'不定', w:'不定', hp:30, atk:28, def:16, spd:32, desc:'「急げ、急げ、間に合わないぞ！」と騒ぎ立てて、人を焦らせる霧の魔物。' },
+  { id:'atoden', name:'アトデン', img:'images/quest3/atoden.webp', attr:'🐌 アトデ系', emoji:'🐌', unlockPt:120, h:'30cm', w:'1kg', hp:20, atk:16, def:12, spd:8, desc:'ぬめぬめしたナメクジのような魔物。触れられると「あとでいいや」という気分になって、力が抜けていく。' },
+  { id:'nebokemoyatto', name:'ネボケモヤット', img:'images/quest3/nebokemoyatto.webp', attr:'😪 モヤット系', emoji:'😪', unlockPt:240, h:'不定', w:'不定', hp:22, atk:18, def:10, spd:14, desc:'ねぼけ顔の霧の魔物。群れで押し寄せて、頭をぼんやりさせる。' },
+  { id:'nemurijishi', name:'ネムリ獅子', img:'images/quest3/nemurijisi.webp', attr:'🦁 第1章ボス', emoji:'🦁', unlockPt:280, h:'4m', w:'900kg', hp:48, atk:40, def:32, spd:18, desc:'島の広場で眠り続ける巨大な獅子。「やる気が出てから動けばいい」と、あくびの風で人を眠らせる。' },
+  { id:'chirakarin', name:'チラカリン', img:'images/quest3/tirakarin.webp', attr:'🧦 ウカリン系', emoji:'🧦', unlockPt:530, h:'20cm', w:'0.5kg', hp:24, atk:22, def:14, spd:30, desc:'散らばった物の陰に隠れて、足元をすくって転ばせる、ずるがしこい魔物。' },
+  { id:'chirakarigolem', name:'チラカリ・ゴーレム', img:'images/quest3/tirakarigolem.webp', attr:'📦 第2章ボス', emoji:'📦', unlockPt:740, h:'3.5m', w:'1t', hp:60, atk:44, def:48, spd:14, desc:'帰り道をなくした物たちが寄り集まってできた巨人。出しっぱなしの物を次々に投げつけてくる。' },
+  { id:'pocketukarin', name:'ポケットウカリン', img:'images/quest3/pocketukarin.webp', attr:'👛 ウカリン系', emoji:'👛', unlockPt:1060, h:'15cm', w:'0.3kg', hp:28, atk:24, def:16, spd:34, desc:'ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物。' },
+  { id:'aserimoyatto', name:'アセリモヤット', img:'images/quest3/aserimoyatto.webp', attr:'😰 モヤット系', emoji:'😰', unlockPt:1250, h:'不定', w:'不定', hp:30, atk:28, def:16, spd:32, desc:'「急げ、急げ、間に合わないぞ！」と騒ぎ立てて、人を焦らせる霧の魔物。' },
   { id:'wasuregarasu', name:'ワスレ・ガラス', attr:'🪶 第3章ボス', emoji:'🪶', unlockPt:1320, h:'翼開帳6m', w:'80kg', hp:58, atk:48, def:30, spd:40, desc:'確かめなかった物をすべて奪う巨大な黒い鳥。巣には世界中の忘れ物が山のように積まれている。' },
   { id:'atoikkai', name:'アトイッカイ', attr:'☝️ アトデ系', emoji:'☝️', unlockPt:1700, h:'40cm', w:'2kg', hp:32, atk:26, def:20, spd:28, desc:'「あと一回だけ」とささやくたびに増える魔物。倒す数を先に決めると、増えなくなる。' },
   { id:'chiramiukarin', name:'チラミウカリン', attr:'👀 ウカリン系', emoji:'👀', unlockPt:1940, h:'25cm', w:'0.4kg', hp:32, atk:28, def:18, spd:36, desc:'「ちょっとだけ見ていきなよ」と誘う魔物。見る前に終わりを決めると消えてしまう。' },
@@ -525,11 +535,11 @@ const STORY_DATA = [
       { pt:0, monster:null, monsterImg:null, text:'新しい大陸へ向かう船の上で、ナオは見習い勇者のシンに手を差し出した。「今日から正式な仲間だ。三人旅の始まりだな」。シンが緊張した顔でその手を握り返す。ライが水平線を指さした。霧の向こうに、トキワ大陸が見えてきた。いちばん高い塔の大時計は、針がぴたりと止まったままだった。' },
       { pt:40, monster:null, monsterImg:null, text:'港町に降り立った三人は、思わず足を止めた。町の人たちが「ちょっとまって」と口を開けたまま、石のように固まっている。足元には灰色の霧が渦を巻いていた。ライが眉をひそめる。「この霧……人の言葉に反応しているみたいだ」' },
       { pt:80, monster:'チクタン', monsterImg:'images/quest3/tikutan.webp', monsterEmoji:'⏱️', text:'止まった時計台の下で、懐中時計の妖精が小さく震えていた。「ぼくはチクタン。ぼくの針も止まっちゃった。でも、誰かが本気で動き出せば、時はまた刻めるはずなんだ」。ナオが手を差し伸べると、チクタンの針がカチリとひとつ進み、仲間になった。' },
-      { pt:120, bossName:'アトデン', bossEmoji:'🐌', text:'霧の中から、ぬめぬめしたナメクジのような魔物「アトデン」の群れがはい出してきた。触れられると「あとでいいや」という気分になって、体から力が抜けていく。ナオたちは互いに声をかけ合って気持ちを奮い立たせ、群れを追い払った。' },
+      { pt:120, bossName:'アトデン', bossImg:'images/quest3/atoden.webp', bossEmoji:'🐌', text:'霧の中から、ぬめぬめしたナメクジのような魔物「アトデン」の群れがはい出してきた。触れられると「あとでいいや」という気分になって、体から力が抜けていく。ナオたちは互いに声をかけ合って気持ちを奮い立たせ、群れを追い払った。' },
       { pt:160, monster:null, monsterImg:null, text:'町長の家へ向かう途中、歩き疲れたナオがつい口にした。「ちょっとまって、少し休んでから……」。その瞬間、足が灰色の石に変わり始める。ライが叫んだ。「いつ動くか決めろ、ナオ！」。ナオは歯を食いしばった。「次の波が岸に届いたら行く！」。波が届くと同時に、石が砕け散った。チクタンが目を丸くする。「それが『時を決める呪文』だよ！」' },
       { pt:200, monster:'ハツドリ', monsterImg:'images/quest3/hatudori.webp', monsterEmoji:'🐓', text:'丘の上の鶏小屋では、夜明けを告げる一番鳥が眠り続けていた。三人は「三つ数えたら起こそう」と決め、声をそろえて呼びかけた。鳥はぱちりと目を開ける。「わしはハツドリ。いつ起きるかを決めてくれる声を、ずっと待っておったのさ」。ハツドリが仲間になった。' },
-      { pt:240, bossName:'ネボケモヤット', bossEmoji:'😪', text:'寝ぼけた顔の「ネボケモヤット」が群れで押し寄せてきた。ハツドリがひと声鳴くと、霧がさっと晴れていく。その隙にシンが剣を振るい、初めて自分の力だけで魔物を一体倒した。「やった……！」。シンの頬が赤く染まった。' },
-      { pt:280, bossName:'ネムリ獅子', bossEmoji:'🦁', text:'島の中央の広場に、山のように大きな獅子が寝そべっていた。ネムリ獅子は大きなあくびをする。「急ぐことはない。やる気が出てから動けばいいじゃないか」。あくびの風が吹きつけ、三人のまぶたがどんどん重くなっていく。' },
+      { pt:240, bossName:'ネボケモヤット', bossImg:'images/quest3/nebokemoyatto.webp', bossEmoji:'😪', text:'寝ぼけた顔の「ネボケモヤット」が群れで押し寄せてきた。ハツドリがひと声鳴くと、霧がさっと晴れていく。その隙にシンが剣を振るい、初めて自分の力だけで魔物を一体倒した。「やった……！」。シンの頬が赤く染まった。' },
+      { pt:280, bossName:'ネムリ獅子', bossImg:'images/quest3/nemurijisi.webp', bossEmoji:'🦁', text:'島の中央の広場に、山のように大きな獅子が寝そべっていた。ネムリ獅子は大きなあくびをする。「急ぐことはない。やる気が出てから動けばいいじゃないか」。あくびの風が吹きつけ、三人のまぶたがどんどん重くなっていく。' },
       { pt:320, monster:null, monsterImg:null, text:'ナオは重たい腕で剣を握りしめた。「やる気を待っていたら、いつまでも始まらない！」。とにかく一振りしてみると、体の奥に熱が戻ってくる。動き出した者にだけ力が宿る新技「一番斬り」だ。続いてライが新魔法「時告げの光」を放ち、眠りの霧を切り裂いた。' },
       { pt:370, monster:null, monsterImg:null, text:'ネムリ獅子は光の粒になって消えていった。港の時計がカチリと動き出し、町の人たちが「……よし、やるか」と次々に目を覚ます。ナオの手には、最初の「時の歯車」が光っていた。そのとき空に巨大な影が浮かび、笑い声が響いた。「ひとつ動かしたくらいで、何が変わる……」。アトデ皇帝の声だった。' },
     ]
@@ -540,11 +550,11 @@ const STORY_DATA = [
       { pt:400, monster:null, monsterImg:null, text:'次の島へ渡るための海図を求めて、一行は山の上の古城にやって来た。ところが入口から物があふれ出していて、扉までの道がふさがっている。海図は、この城のどこかに眠っているらしい。' },
       { pt:440, monster:null, monsterImg:null, text:'城の中には、使いっぱなしの道具、脱ぎっぱなしのマント、開いたままの本が床一面に散らばっていた。耳を澄ますと、物たちが小さな声でささやいている。「帰りたい……でも、どこへ帰ればいいの……」。ライが息をのむ。「物が、しゃべっている……？」' },
       { pt:480, monster:'モドリン', monsterImg:'images/quest3/modorin.webp', monsterEmoji:'💡', text:'ガラクタの山の下から、ぽうっと小さな光がのぞいた。「わたしはモドリン。どんな物にも帰る家があるの。でもみんな、自分の家の場所を忘れちゃった」。ナオが「一緒に家を探そう」と言うと、モドリンはうれしそうに光って仲間になった。' },
-      { pt:530, bossName:'チラカリン', bossEmoji:'🧦', text:'散らばった物の陰から「チラカリン」が飛び出してきた。足元の物に隠れて転ばせようとする、ずるがしこい魔物だ。シンが一度つまずいたものの、三人は足元をよく見て一歩ずつ進み、チラカリンを撃退した。' },
+      { pt:530, bossName:'チラカリン', bossImg:'images/quest3/tirakarin.webp', bossEmoji:'🧦', text:'散らばった物の陰から「チラカリン」が飛び出してきた。足元の物に隠れて転ばせようとする、ずるがしこい魔物だ。シンが一度つまずいたものの、三人は足元をよく見て一歩ずつ進み、チラカリンを撃退した。' },
       { pt:580, monster:null, monsterImg:null, text:'海図はどこにも見つからない。シンがため息をついた。「もう全部ひっくり返して探しましょうよ」。ナオは首を振る。「それじゃ、もっと散らかるだけだ」。モドリンが言った。「一つずつ、家に帰してあげて」。本は本棚へ、剣は剣立てへ。家に帰った物は、ほっとしたように光って静かになった。' },
       { pt:630, monster:'セイトン', monsterImg:'images/quest3/seiton.webp', monsterEmoji:'🐢', text:'書庫の奥では、背中に棚を背負った年寄りの亀がうとうとしていた。「わしはセイトン。わしの棚の一段一段が、物の家のしるしじゃ。置く場所さえ決めておけば、迷子の物は出ぬ」。セイトンがゆっくりうなずいて、仲間になった。' },
-      { pt:680, bossName:'アトデン', bossEmoji:'🐌', text:'片付けの途中で、アトデンが「片付けはあとでいいよ」とささやき、みんなの手がぴたりと止まった。足元に霧がたまり始める。ナオは大きく息を吸った。「この部屋を片付けたら休む！」。時を決める呪文で霧が晴れ、アトデンは逃げていった。' },
-      { pt:740, bossName:'チラカリ・ゴーレム', bossEmoji:'📦', text:'大広間に入ると、残っていたガラクタががらがらと集まり、巨大なゴーレムの姿になった。「使ったら出しっぱなし。それがおまえたちにとって楽なんだろう？」。チラカリ・ゴーレムが体から物を次々に投げつけ、一行は押しつぶされそうになる。' },
+      { pt:680, bossName:'アトデン', bossImg:'images/quest3/atoden.webp', bossEmoji:'🐌', text:'片付けの途中で、アトデンが「片付けはあとでいいよ」とささやき、みんなの手がぴたりと止まった。足元に霧がたまり始める。ナオは大きく息を吸った。「この部屋を片付けたら休む！」。時を決める呪文で霧が晴れ、アトデンは逃げていった。' },
+      { pt:740, bossName:'チラカリ・ゴーレム', bossImg:'images/quest3/tirakarigolem.webp', bossEmoji:'📦', text:'大広間に入ると、残っていたガラクタががらがらと集まり、巨大なゴーレムの姿になった。「使ったら出しっぱなし。それがおまえたちにとって楽なんだろう？」。チラカリ・ゴーレムが体から物を次々に投げつけ、一行は押しつぶされそうになる。' },
       { pt:800, monster:null, monsterImg:null, text:'ナオはあることに気づいた。ゴーレムの体は、帰り道をなくした物たちが寄り集まってできている。新技「整列斬り」で物を一つずつ切り離すと、ライが新魔法「帰還の魔法」でそれぞれを元の場所へ送り届けた。セイトンの棚に物が戻るたびに、ゴーレムの体が崩れていく。' },
       { pt:860, monster:null, monsterImg:null, text:'最後に残ったかけらの中から、海図が現れた。片付いた大広間に、窓から光が差しこむ。城主の老騎士がほほえんだ。「使ったら戻す。それだけで、城は守られるのじゃ」。二つ目の時の歯車が光った。モドリンは、ナオのかばんの中に小さな「物の家」を作ってくれた。' },
     ]
@@ -555,10 +565,10 @@ const STORY_DATA = [
       { pt:900, monster:null, monsterImg:null, text:'海図を手に、一行は港町ワスレ港にたどり着いた。次の島へ渡る船は、夜明けに一度だけ出る。そして乗れるのは、準備をすっかり終えた旅人だけだという。' },
       { pt:950, monster:null, monsterImg:null, text:'桟橋には、船に乗り遅れた旅人たちが座りこんでいた。「切符を忘れた」「靴を片方忘れた」と口々に嘆いている。見上げると、屋根の上を黒い鳥の群れが、光る物をくわえて飛んでいった。' },
       { pt:1000, monster:'ニモツン', monsterImg:'images/quest3/nimotun.webp', monsterEmoji:'🎒', text:'宿の物置で、古びたカバンがもぞもぞと動いた。「わたしはニモツン。ずっと待ってたの。前の晩に、わたしの口を開けてくれる人を」。ナオがそっとカバンを開けると、ニモツンはにっこり笑って仲間になった。' },
-      { pt:1060, bossName:'ポケットウカリン', bossEmoji:'👛', text:'路地で「ポケットウカリン」が飛びかかってきた。ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物だ。ナオの銀貨がころころ転がり出す。慌てて拾い集め、三人で力を合わせて撃退した。' },
+      { pt:1060, bossName:'ポケットウカリン', bossImg:'images/quest3/pocketukarin.webp', bossEmoji:'👛', text:'路地で「ポケットウカリン」が飛びかかってきた。ポケットに小さな穴をあけて、中の物をこっそり落とさせる魔物だ。ナオの銀貨がころころ転がり出す。慌てて拾い集め、三人で力を合わせて撃退した。' },
       { pt:1120, monster:null, monsterImg:null, text:'その晩、ニモツンが「出発の儀式」を教えてくれた。前の晩に袋を整えて、明日使う物を並べておく儀式だ。ナオは「朝やればいいよ」と言いかけたが、足元にさっと霧がたまる。「……夕飯を食べたらやる！」。呪文で霧は晴れた。けれどそのころシンは、もうぐっすり眠りこんでいた。' },
       { pt:1180, monster:'ランタ', monsterImg:'images/quest3/ranta.webp', monsterEmoji:'🏮', text:'夕飯のあと、窓辺にランタンの精が灯った。「ぼくはランタ。暗くなりきる前に、明日の道を照らしておこう」。ランタの灯りの下で、ナオは袋の中身を一つずつ並べた。ただ、光の剣だけは「いつも持ってるから大丈夫」と、確かめなかった。ランタが仲間になった。' },
-      { pt:1250, bossName:'アセリモヤット', bossEmoji:'😰', text:'夜明け、船に乗る直前に「アセリモヤット」が現れ、「急げ、急げ、間に合わないぞ！」と騒ぎ立てた。ナオたちは焦りながらも何とか撃退し、すべりこむように船に飛び乗った。寝坊したシンは、靴ひもをほどいたままだった。' },
+      { pt:1250, bossName:'アセリモヤット', bossImg:'images/quest3/aserimoyatto.webp', bossEmoji:'😰', text:'夜明け、船に乗る直前に「アセリモヤット」が現れ、「急げ、急げ、間に合わないぞ！」と騒ぎ立てた。ナオたちは焦りながらも何とか撃退し、すべりこむように船に飛び乗った。寝坊したシンは、靴ひもをほどいたままだった。' },
       { pt:1320, bossName:'ワスレ・ガラス', bossEmoji:'🪶', text:'海の真ん中で、巨大な黒い鳥が空を覆った。「確かめなかった物は、ぜんぶわしの物だ！」。ワスレ・ガラスの巣には、世界中の忘れ物が山のように積まれている。ナオが剣を抜こうとすると……鞘が空っぽだった。光の剣は、宿の枕元に置き忘れたままだった。' },
       { pt:1400, monster:null, monsterImg:null, text:'剣のないナオを、ニモツンとランタが助けた。ランタが巣の中を照らし出し、ナオは思い切って巣へ飛びこむ。一つずつ指をさして確かめていくと、自分の剣が見つかった。光の剣を握ったナオは、新技「確かめの一閃」を放つ。ライも新魔法「前夜の灯」でカラスの目をくらませた。' },
       { pt:1470, monster:null, monsterImg:null, text:'ワスレ・ガラスは小さなカラスに戻り、忘れ物は光になって持ち主たちのもとへ帰っていった。ナオは剣を見つめてつぶやく。「次からは、出る前に指をさして確かめる」。シンも寝坊を反省して、うなずいた。三つ目の時の歯車を受け取ると、ニモツンはナオのカバンに住むことになった。' },
@@ -603,7 +613,7 @@ const STORY_DATA = [
       { pt:3280, monster:'シルベ', monsterImg:'images/quest3/sirube.webp', monsterEmoji:'🪨', text:'シンの前で、苔むした道しるべの石がごとりと動いた。「わしはシルベ。わしは道の方角を指すだけじゃ。どの道を選ぶかは、おまえが決めることじゃよ」。シルベが仲間になった。' },
       { pt:3380, bossName:'マタセン', bossEmoji:'⏸️', text:'「マタセン」が現れた。「誰かが決めてくれるまで、待っていようよ」とささやく魔物だ。シンはひとりで剣を構える。手は震えていたが、「待たない！」と叫んで踏みこみ、ぎこちないながらもマタセンを追い払った。' },
       { pt:3480, monster:null, monsterImg:null, text:'そのころ谷底では、ライがナオに言った。「崖を登る道を探すか？」。ナオは首を横に振る。「シンを信じて待とう。シンなら、きっと自分で決められる」。ライはふっと笑った。「おまえも、すっかり師匠らしくなったな」' },
-      { pt:3580, monster:'ハリス', monsterEmoji:'🦊', text:'コンパスの針をしっぽに持つ狐が、シンの前に現れた。「おれはハリス。北がどっちかは、この針が教えてくれる。でも、どこへ行くかを決めるのは、おまえの心だ」。シンはシルベの示す方角とハリスの針を見比べ、自分の頭で考えて、ナオたちを助けに行く道を選んだ。ハリスが仲間になった。' },
+      { pt:3580, monster:'ハリス', monsterImg:'images/quest3/harisu.webp', monsterEmoji:'🦊', text:'コンパスの針をしっぽに持つ狐が、シンの前に現れた。「おれはハリス。北がどっちかは、この針が教えてくれる。でも、どこへ行くかを決めるのは、おまえの心だ」。シンはシルベの示す方角とハリスの針を見比べ、自分の頭で考えて、ナオたちを助けに行く道を選んだ。ハリスが仲間になった。' },
       { pt:3690, bossName:'マヨイモヤット', bossEmoji:'🔀', text:'「マヨイモヤット」が三つの道すべてに分身を出し、シンを迷わせた。シンは深呼吸して、シルベとハリスの力を借りる。影の向きを見比べて本物を見抜き、一撃で倒した。' },
       { pt:3800, bossName:'マタセ影', bossEmoji:'👤', text:'谷底へ続く道の前に、シンとそっくりの姿をした影が立ちふさがった。「決めなければ、失敗もしない。誰かが来るまで、ここで待っていればいいんだ」。マタセ影の言葉に、シンの足がすくむ。けれどシンは顔を上げた。「失敗してもいい。自分で決めたいんだ！」。シンの手に光の弓が現れ、新技「決断の矢」が影を射抜いた。' },
       { pt:3890, monster:null, monsterImg:null, text:'影が晴れると、シンはロープを下ろしてナオとライを引き上げた。ナオはシンの肩に手を置く。「ありがとう、シン。自分で決めたんだな」。シンを信じて待ち続けたナオは、仲間を守る新技「見守りの構え」を身につけていた。ライも、進む道を照らす新魔法「導きの星」を覚えた。六つ目の時の歯車が光った。' },
@@ -613,10 +623,10 @@ const STORY_DATA = [
     chapter:7, title:'第7章「時の塔 ―真実の章―」', stageMin:3900, stageMax:4899,
     scenes:[
       { pt:3900, monster:null, monsterImg:null, text:'六つの歯車が一斉に光ると、海の向こうに天まで届く塔が浮かび上がった。「時の塔」だ。てっぺんの大時計は、針が止まったまま。一行は、この塔にアトデ皇帝がいると確信した。' },
-      { pt:4010, monster:'ヒカゲ', monsterEmoji:'☀️', text:'塔の入口には大きな日時計があり、その上に小さな精が座っていた。「わしはヒカゲ。影の長さで時を知る。今が何時かを知っている者だけが、この塔を登れるのじゃ」。ナオが影を読んで時刻を言い当てると、ヒカゲは満足そうにうなずいて仲間になった。' },
+      { pt:4010, monster:'ヒカゲ', monsterImg:'images/quest3/hikage.webp', monsterEmoji:'☀️', text:'塔の入口には大きな日時計があり、その上に小さな精が座っていた。「わしはヒカゲ。影の長さで時を知る。今が何時かを知っている者だけが、この塔を登れるのじゃ」。ナオが影を読んで時刻を言い当てると、ヒカゲは満足そうにうなずいて仲間になった。' },
       { pt:4120, monster:null, monsterImg:null, text:'塔の壁には、古い絵が描かれていた。昔、クロノという時計職人がいた。クロノは「時間はいくらでもある」と言って、作りかけの時計を「あとで仕上げる」と積み上げ続けた。そして約束の日、ひとつも間に合わなかった。その悔しさから、クロノは人々の「あとで」を集める皇帝になったのだった。' },
-      { pt:4230, bossName:'アトデンの大群', bossEmoji:'🐌', text:'階段を、アトデンの大群が埋め尽くしていた。シンが青ざめる。「こんなにたくさん、全部なんて無理ですよ……」。ナオは剣を構えた。「全部いっぺんにはやらない。目の前の一段からだ！」。一段ずつ順番に倒していくと、気がつけば大群を突破していた。' },
-      { pt:4340, monster:'ヒビキ', monsterEmoji:'🐉', text:'塔の中ほどで、大きな鐘を首に下げた竜がうずくまっていた。「わしはヒビキ。わしの鐘は始まりの合図じゃ。だが皇帝に声を奪われてしまった」。ナオは約束した。「必ず取り戻す」。ヒビキが仲間になった。' },
+      { pt:4230, bossName:'アトデンの大群', bossImg:'images/quest3/atoden.webp', bossEmoji:'🐌', text:'階段を、アトデンの大群が埋め尽くしていた。シンが青ざめる。「こんなにたくさん、全部なんて無理ですよ……」。ナオは剣を構えた。「全部いっぺんにはやらない。目の前の一段からだ！」。一段ずつ順番に倒していくと、気がつけば大群を突破していた。' },
+      { pt:4340, monster:'ヒビキ', monsterImg:'images/quest3/hibiki.webp', monsterEmoji:'🐉', text:'塔の中ほどで、大きな鐘を首に下げた竜がうずくまっていた。「わしはヒビキ。わしの鐘は始まりの合図じゃ。だが皇帝に声を奪われてしまった」。ナオは約束した。「必ず取り戻す」。ヒビキが仲間になった。' },
       { pt:4460, bossName:'ギリギリウカリン', bossEmoji:'⌛', text:'「ギリギリウカリン」が現れた。時間ぎりぎりになるまで動かせなくする魔物だ。足元の階段が崩れ始めたが、ナオたちは早めに次の階へ向かう準備を済ませていた。だから慌てることなく、落ち着いて魔物を倒すことができた。' },
       { pt:4580, bossName:'朝のツヅキ将軍', bossEmoji:'🌅', text:'最初に現れたのは、三時将軍のひとり、朝のツヅキ将軍だった。幻の舞台を広げて「あと一話だけ見ていけ」と誘ってくる。ナオはカネリンの鈴を手に取り、「ここまで」と決めて自分で鳴らした。幻が消え、将軍は膝をついた。' },
       { pt:4700, bossName:'昼のチラカリ将軍', bossEmoji:'🌤️', text:'二人目の昼のチラカリ将軍は、部屋中に物をまき散らして道をふさいだ。モドリンが物の家を見つけ、セイトンの棚に一つずつ帰していく。片付いた道を一気に駆け抜けて、ナオたちは将軍を打ち破った。' },
@@ -630,10 +640,10 @@ const STORY_DATA = [
       { pt:4900, bossName:'アトデ皇帝クロノ', bossEmoji:'👑', text:'最上階では、止まった大時計の前の玉座に、アトデ皇帝クロノが座っていた。「勇者たちよ、休むがいい。明日の自分が、全部やってくれる」。甘い声が部屋に響き、三人の体がずしりと重くなっていく。' },
       { pt:5050, bossName:'アトデ混成軍', bossEmoji:'😈', text:'皇帝が手を上げると、アトデ系、モヤット系、ウカリン系の魔物が一斉に押し寄せてきた。けれどこれまでの仲間たちが、次々に力を貸してくれる。ハツドリが鳴き、モドリンが光り、ミハリンが空から道を示す。みんなの力で、一行は玉座への道を切り開いた。' },
       { pt:5200, monster:null, monsterImg:null, text:'皇帝はナオに幻を見せた。片付けもせず、準備もせず、劇場で見続けて、「明日やる」と言い続けるナオの姿。その道の先には、何も持たずにうつむいた「明日のナオ」が立っていた。ナオの膝から力が抜けていく。' },
-      { pt:5350, monster:'アスノ', monsterEmoji:'🌟', text:'そのとき、光でできた少年が幻の中に現れた。「僕はアスノ。明日の君だよ。今日の君が動いた分だけ、僕は強くなれるんだ」。ナオは立ち上がって叫んだ。「明日の僕を強くするのは……今日の僕だ！」。幻が砕け散り、アスノが仲間になった。' },
-      { pt:5500, bossName:'巨大アトデン', bossEmoji:'🐌', text:'皇帝は、集めた「あとで」の霧から巨大なアトデンを呼び出した。シンが迷わず「決断の矢」を放ち、ライが「導きの星」で弱点を照らす。ナオの「一番斬り」がとどめを刺した。' },
+      { pt:5350, monster:'アスノ', monsterImg:'images/quest3/asuno.webp', monsterEmoji:'🌟', text:'そのとき、光でできた少年が幻の中に現れた。「僕はアスノ。明日の君だよ。今日の君が動いた分だけ、僕は強くなれるんだ」。ナオは立ち上がって叫んだ。「明日の僕を強くするのは……今日の僕だ！」。幻が砕け散り、アスノが仲間になった。' },
+      { pt:5500, bossName:'巨大アトデン', bossImg:'images/quest3/atoden.webp', bossEmoji:'🐌', text:'皇帝は、集めた「あとで」の霧から巨大なアトデンを呼び出した。シンが迷わず「決断の矢」を放ち、ライが「導きの星」で弱点を照らす。ナオの「一番斬り」がとどめを刺した。' },
       { pt:5700, monster:null, monsterImg:null, text:'皇帝が叫んだ。「なぜ急ぐ。時間はいくらでもあるのだぞ！」。ナオは静かに答えた。「時間はあるよ。でも『今』は、一回しかないんだ」。その言葉に、皇帝の顔がわずかに揺れた。' },
-      { pt:5900, monster:'イマドラ', monsterEmoji:'🐲', text:'大時計の文字盤が光り、中から金色の竜が現れた。「わしはイマドラ、時の竜。おまえたちがこの大陸で動かしてきた時間が、わしを目覚めさせたのだ」。イマドラは最後の仲間になった。ヒビキの鐘にも、声が戻った。' },
+      { pt:5900, monster:'イマドラ', monsterImg:'images/quest3/imadora.webp', monsterEmoji:'🐲', text:'大時計の文字盤が光り、中から金色の竜が現れた。「わしはイマドラ、時の竜。おまえたちがこの大陸で動かしてきた時間が、わしを目覚めさせたのだ」。イマドラは最後の仲間になった。ヒビキの鐘にも、声が戻った。' },
       { pt:6150, bossName:'アトデ大魔時計', bossEmoji:'🕰️', text:'皇帝は怒りに震え、集めてきた無数の「あとで」を体にまとった。その体がふくれあがり、巨大な時計の怪物「アトデ大魔時計」に姿を変える。針を逆回りさせて、まわりの時間を奪い取ろうとしてくる。' },
       { pt:6400, monster:null, monsterImg:null, text:'ナオ、ライ、シン、そして十六の仲間たちが声をそろえた。「今、やる！」。ナオの「今の剣」、ライの「今の光」、シンの決断の矢が一つに重なる。合体技「イマ・ブレイク（今この時の一撃）」が大魔時計の真ん中を貫いた。' },
       { pt:6700, monster:null, monsterImg:null, text:'大時計の針が、ゆっくりと前へ動き出した。ヒビキの鐘が鳴り響き、大陸中の人たちが「よし、やるか」と動き始める。光の中に、職人の姿に戻ったクロノがいた。「わしは……本当は、ずっと始めたかったのだ」。ナオはほほえんだ。「今からでも、遅くないよ」。クロノは作りかけの時計の前に座り、静かに手を動かし始めた。八つ目の時の歯車が、大時計の中心にはまった。第3シーズン・完。' },
@@ -1726,13 +1736,13 @@ function toggleMute(){
      bgも同様：画像がなければ章カラー(color)のグラデーションを表示。
    ===================================================== */
 const ENCOUNTERS=[
-  {minPt:0, name:'アトデン', emoji:'🐌', color:'#94a3b8', mul:0.9},
-  {minPt:240, name:'ネボケモヤット', emoji:'😪', color:'#94a3b8', mul:0.95},
-  {minPt:280, name:'ネムリ獅子', emoji:'🦁', color:'#94a3b8', mul:1.1},
-  {minPt:530, name:'チラカリン', emoji:'🧦', color:'#22c55e', mul:1.05},
-  {minPt:740, name:'チラカリ・ゴーレム', emoji:'📦', color:'#22c55e', mul:1.25},
-  {minPt:1060, name:'ポケットウカリン', emoji:'👛', color:'#06b6d4', mul:1.15},
-  {minPt:1250, name:'アセリモヤット', emoji:'😰', color:'#06b6d4', mul:1.2},
+  {minPt:0, name:'アトデン', img:'images/quest3/atoden.webp', emoji:'🐌', color:'#94a3b8', mul:0.9},
+  {minPt:240, name:'ネボケモヤット', img:'images/quest3/nebokemoyatto.webp', emoji:'😪', color:'#94a3b8', mul:0.95},
+  {minPt:280, name:'ネムリ獅子', img:'images/quest3/nemurijisi.webp', emoji:'🦁', color:'#94a3b8', mul:1.1},
+  {minPt:530, name:'チラカリン', img:'images/quest3/tirakarin.webp', emoji:'🧦', color:'#22c55e', mul:1.05},
+  {minPt:740, name:'チラカリ・ゴーレム', img:'images/quest3/tirakarigolem.webp', emoji:'📦', color:'#22c55e', mul:1.25},
+  {minPt:1060, name:'ポケットウカリン', img:'images/quest3/pocketukarin.webp', emoji:'👛', color:'#06b6d4', mul:1.15},
+  {minPt:1250, name:'アセリモヤット', img:'images/quest3/aserimoyatto.webp', emoji:'😰', color:'#06b6d4', mul:1.2},
   {minPt:1320, name:'ワスレ・ガラス', emoji:'🪶', color:'#06b6d4', mul:1.4},
   {minPt:1700, name:'アトイッカイ', emoji:'☝️', color:'#8b5cf6', mul:1.3},
   {minPt:1940, name:'チラミウカリン', emoji:'👀', color:'#8b5cf6', mul:1.35},
@@ -1743,13 +1753,13 @@ const ENCOUNTERS=[
   {minPt:3380, name:'マタセン', emoji:'⏸️', color:'#f97316', mul:1.6},
   {minPt:3690, name:'マヨイモヤット', emoji:'🔀', color:'#f97316', mul:1.65},
   {minPt:3800, name:'マタセ影', emoji:'👤', color:'#f97316', mul:1.85},
-  {minPt:4230, name:'アトデンの大群', emoji:'🐌', color:'#38bdf8', mul:1.75},
+  {minPt:4230, name:'アトデンの大群', img:'images/quest3/atoden.webp', emoji:'🐌', color:'#38bdf8', mul:1.75},
   {minPt:4460, name:'ギリギリウカリン', emoji:'⌛', color:'#38bdf8', mul:1.8},
   {minPt:4580, name:'朝のツヅキ将軍', emoji:'🌅', color:'#38bdf8', mul:1.95},
   {minPt:4700, name:'昼のチラカリ将軍', emoji:'🌤️', color:'#38bdf8', mul:2.0},
   {minPt:4820, name:'夜のワスレ将軍', emoji:'🌃', color:'#38bdf8', mul:2.05},
   {minPt:5050, name:'アトデ混成軍', emoji:'😈', color:'#cc44ff', mul:1.95},
-  {minPt:5500, name:'巨大アトデン', emoji:'🐌', color:'#cc44ff', mul:2.05},
+  {minPt:5500, name:'巨大アトデン', img:'images/quest3/atoden.webp', emoji:'🐌', color:'#cc44ff', mul:2.05},
   {minPt:5700, name:'アトデ皇帝クロノ', emoji:'👑', color:'#cc44ff', mul:2.2},
   {minPt:6150, name:'アトデ大魔時計', emoji:'🕰️', color:'#cc44ff', mul:2.45},
 ];
@@ -1769,7 +1779,7 @@ function latestAllyFighter(mk, lv){
   const m=[...ALLY_MONSTERS].reverse().find(a=>state.total>=a.unlockPt);
   if(!m) return null;
   const f=mk('mon', m.name, m.emoji, m.hp+lv*8, 20+lv*2, Math.round(m.atk*.3)+lv*2, Math.round(m.atk*.3)+lv*2, m.spd);
-  f.attr=m.attr;
+  f.attr=m.attr; f.img=m.img;
   return f;
 }
 function initBattle(){
@@ -1797,7 +1807,8 @@ function initBattle(){
     foeSprEl.style.display='none'; foeEmojiEl.textContent=enc.emoji||'❓'; foeEmojiEl.style.display='flex';
   }
   const bgEl=document.querySelector('.btl-bg');
-  if(enc.bg){ bgEl.style.backgroundImage=`url('${enc.bg}')`; }
+  const bgImg=enc.bg||STAGE_IMAGES[getStage(state.total).stage];
+  if(bgImg){ bgEl.style.background=''; bgEl.style.backgroundImage=`url('${bgImg}')`; }
   else { bgEl.style.backgroundImage='none'; bgEl.style.background=`radial-gradient(ellipse at 50% 35%, ${enc.color||'#333'}55, #060a16 72%)`; }
   document.getElementById('btlTitle').textContent=`⚔️ バトル：${enc.name}`;
   const got=grantItems();
@@ -1835,7 +1846,7 @@ function renderBattleAll(){
     el.className='hero-spr'+(h?'':' empty');
     el.id='hero'+i;
     el.style.right=pos[i].r; el.style.top=pos[i].t;
-    el.innerHTML=h?`<div class="em">${h.em}</div><div class="nm">${h.name} Lv${h.lv}</div>`
+    el.innerHTML=h?`${h.img?`<img class="hero-img" src="${h.img}" alt="${h.name}">`:`<div class="em">${h.em}</div>`}<div class="nm">${h.name} Lv${h.lv}</div>`
                   :`<div class="em" style="opacity:.35">❔</div><div class="nm">なかま募集中</div>`;
     wrap.appendChild(el);
   });
