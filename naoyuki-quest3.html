@@ -288,6 +288,18 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .dq-task span{font-size:12px;color:#ffd166;margin-left:6px;}
 .dq-clear{font-size:12px;color:#4ade80;font-weight:900;margin-top:4px;}
 .task-btn.dq{border-color:#ffd166 !important;box-shadow:0 0 12px rgba(255,209,102,.35);}
+.streak-title{font-style:normal;font-family:'M PLUS Rounded 1c',sans-serif;font-size:10px;font-weight:900;color:#1a1200;background:#ffd166;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;}
+.streak-next{font-size:11px;color:#ffd166;margin-top:3px;font-weight:700;}
+.ms-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,10,.78);display:flex;align-items:center;justify-content:center;animation:msIn .3s ease-out;}
+@keyframes msIn{from{opacity:0}to{opacity:1}}
+.ms-card{background:linear-gradient(160deg,#1c2238,#0d1120);border:3px solid;border-radius:20px;padding:28px 34px;text-align:center;max-width:86%;animation:msPop .45s cubic-bezier(.2,1.6,.4,1);}
+@keyframes msPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.ms-flame{font-size:84px;line-height:1;animation:flameBeat 1.2s ease-in-out infinite;}
+.ms-days{font-family:'Bangers','M PLUS Rounded 1c',sans-serif;font-size:40px;margin-top:6px;}
+.ms-pt{font-size:22px;font-weight:900;color:#4ade80;margin-top:4px;}
+.ms-title{font-size:15px;font-weight:900;color:#ffd166;margin-top:10px;}
+.ms-sub{font-size:13px;color:var(--text);margin-top:6px;}
+.ms-tap{font-size:11px;color:var(--muted);margin-top:16px;}
 </style>
 </head>
 <body>
@@ -792,6 +804,60 @@ function settleStreak(){
     missing.push(k);
   }
 }
+/* 連続記録の節目ボーナス（同じ節目は1日1回まで。記録が切れたら次の挑戦でまたもらえる） */
+const STREAK_MILESTONES=[
+  {d:3,   pt:10},
+  {d:7,   pt:30},
+  {d:14,  pt:50},
+  {d:30,  pt:100, title:'時の守り人'},
+  {d:50,  pt:100, title:'炎の勇者'},
+  {d:100, pt:100, title:'伝説の時の勇者'},
+];
+function milestoneFor(st){
+  const m=STREAK_MILESTONES.find(x=>x.d===st);
+  if(m) return m;
+  if(st>100 && st%50===0) return {d:st, pt:100, title:`不滅の炎（${st}日）`};
+  return null;
+}
+function nextMilestone(st){
+  const m=STREAK_MILESTONES.find(x=>x.d>st);
+  if(m) return m;
+  const d=Math.floor(st/50)*50+50; return {d, pt:100};
+}
+function awardMilestone(){
+  const st=calcStreak(), m=milestoneFor(st);
+  if(!m) return null;
+  if(!state.msAwards) state.msAwards=[];
+  const key=m.d+'@'+today();
+  if(state.msAwards.includes(key)) return null;
+  state.msAwards.push(key);
+  state.total+=m.pt; state.exch+=m.pt;
+  if(m.title){ if(!state.titles) state.titles=[]; if(!state.titles.includes(m.title)) state.titles.push(m.title); }
+  return m;
+}
+// 炎の色：1〜6日オレンジ／7〜13日青／14〜29日紫／30日〜金
+function flameTier(st){
+  if(st>=30) return {name:'金色の炎', filter:'hue-rotate(18deg) saturate(1.8) brightness(1.25)', color:'#ffd166', glow:'rgba(255,209,102,.6)'};
+  if(st>=14) return {name:'紫の炎',   filter:'hue-rotate(250deg) saturate(1.4)', color:'#c084fc', glow:'rgba(192,132,252,.55)'};
+  if(st>=7)  return {name:'青い炎',   filter:'hue-rotate(185deg) saturate(1.3)', color:'#60a5fa', glow:'rgba(96,165,250,.55)'};
+  return {name:'オレンジの炎', filter:'none', color:'#ff8c42', glow:'rgba(255,140,66,.35)'};
+}
+function showMilestone(m, st){
+  const ov=document.createElement('div');
+  ov.className='ms-overlay';
+  const tier=flameTier(st);
+  ov.innerHTML=`<div class="ms-card" style="border-color:${tier.color};box-shadow:0 0 40px ${tier.glow}">
+    <div class="ms-flame" style="filter:${tier.filter}">🔥</div>
+    <div class="ms-days" style="color:${tier.color}">${st}日連続！</div>
+    <div class="ms-pt">ボーナス +${m.pt}pt</div>
+    ${m.title?`<div class="ms-title">称号「${m.title}」を手に入れた！</div>`:''}
+    ${st===7||st===14||st===30?`<div class="ms-sub">炎が「${tier.name}」になった！</div>`:''}
+    <div class="ms-tap">タップしてとじる</div></div>`;
+  ov.onclick=()=>ov.remove();
+  document.body.appendChild(ov);
+  if(typeof SFX!=='undefined') SFX.win();
+}
+
 function awardFreeze(){
   const st=calcStreak();
   if(!state.freezeAwards) state.freezeAwards=[];
@@ -897,13 +963,17 @@ function render(){
   const st=calcStreak(), todayOk=done.length>0, dq=dailyQuestTask();
   const notice=state.streakNotice&&state.streakNotice.date===tk?state.streakNotice.text:'';
   const flameSize=Math.min(56, 30+st*1.2);
+  const tier=flameTier(st), nm=nextMilestone(st);
+  const title=(state.titles||[]).slice(-1)[0];
   const streakBox=document.createElement('div');
   streakBox.className='streak-box'+(todayOk?' lit':'');
+  if(todayOk) streakBox.style.cssText=`border-color:${tier.color};box-shadow:0 0 16px ${tier.glow}`;
   streakBox.innerHTML=`
-    <div class="streak-flame" style="font-size:${flameSize}px">🔥</div>
+    <div class="streak-flame" style="font-size:${flameSize}px;${todayOk?`filter:${tier.filter}`:''}">🔥</div>
     <div class="streak-main">
-      <div class="streak-num">${st}<span>日連続</span></div>
-      <div class="streak-sub">${todayOk?'✅ 今日の分クリア！ 炎がもえている':'今日1つやると、炎がつながる！'}</div>
+      <div class="streak-num" style="color:${tier.color}">${st}<span>日連続</span>${title?`<em class="streak-title">${title}</em>`:''}</div>
+      <div class="streak-sub">${todayOk?`✅ 今日の分クリア！ ${tier.name}がもえている`:'今日1つやると、炎がつながる！'}</div>
+      <div class="streak-next">🎁 あと${nm.d-st}日で${nm.d}日ボーナス（+${nm.pt}pt）</div>
       ${notice?`<div class="streak-notice">${notice}</div>`:''}
     </div>
     <div class="streak-freeze" title="お守り">🧿<b>×${state.freezes||0}</b><small>お守り</small></div>`;
@@ -1427,6 +1497,8 @@ function completeTask(task){
     if(typeof SFX!=='undefined') SFX.win();
   }
   awardFreeze();
+  const ms=awardMilestone();
+  if(ms) setTimeout(()=>showMilestone(ms, calcStreak()), 900);
   showBoom(isDQ?`⭐ デイリークエスト達成！ +${gain}pt（2倍）`:'+'+task.pts+'pt ⚡');
   render();
 }
