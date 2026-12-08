@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0a0a0f">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0a0f' width='192' height='192'/><text x='50%' y='50%' font-size='120' font-family='Arial' fill='%23ffd700' text-anchor='middle' dominant-baseline='central' font-weight='bold'>直</text></svg>">
 <title>直幸QUEST3 〜トキワ大陸と時の歯車〜</title>
+<link rel="apple-touch-icon" href="images/quest3/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="直幸QUEST3">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -478,7 +480,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 const TASKS_DEFAULT = [
   { id:'wake_up',     label:'朝６時までに起きる',    icon:'🌅', pts:5,  time:'朝' },
   { id:'teeth_morning', label:'朝のはみがき',        icon:'🦷', pts:5,  time:'朝' },
-  { id:'dishes',      label:'食洗機の食器を片付ける', icon:'🍽️', pts:5,  time:'朝' },
+  { id:'dishes',      label:'食洗機の食器を片付ける', icon:'🍽️', pts:10, time:'朝' },
   { id:'z_kai',       label:'Z会',                  icon:'📚', pts:40, time:'朝' },
   { id:'homework',    label:'宿題',                  icon:'✏️', pts:20, time:'帰宅後' },
   { id:'piano',       label:'ピアノ練習',           icon:'🎹', pts:5,  time:'夕食後' },
@@ -735,6 +737,7 @@ if(!state.gameTimeLog)    state.gameTimeLog    = [];
 
 // タスクの初期設定を更新（2026-12-08：QUEST2で親が調整した内容に合わせた）。1回だけ入れ替える
 if((state.tasksVer||0)<2){ state.tasks=TASKS_DEFAULT.map(t=>({...t})); state.tasksVer=2; save(state); }
+if(state.tasksVer<3){ const d=state.tasks.find(t=>t.id==='dishes'); if(d) d.pts=10; state.tasksVer=3; save(state); }  // 食洗機 5→10pt
 
 // 新しいタスクを自動追加（古いlocalStorageでもポイントは残す）
 setTimeout(()=>{ if(typeof settleStreak==='function'){ settleStreak(); render(); } },0);
@@ -876,7 +879,8 @@ function awardFreeze(){
    - 日付から決まるので、何度開いても同じ日は同じタスク
    ===================================================== */
 function dailyQuestTask(){
-  const cands=getTasks().filter(t=>t.id!=='wake_up' && !/起き/.test(t.label) && !/ボーナス/.test(t.label));
+  const DQ_EXCLUDE=['wake_up','benkyo'];  // 起床・勉強（いつでも）は対象外
+  const cands=getTasks().filter(t=>!DQ_EXCLUDE.includes(t.id) && !/起き/.test(t.label) && !/ボーナス/.test(t.label) && t.label!=='勉強');
   if(!cands.length) return null;
   const k=today(); let h=0;
   for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
